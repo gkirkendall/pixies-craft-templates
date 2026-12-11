@@ -1,5 +1,5 @@
 ---
-version: 0.4.0
+version: 0.4.1
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -48,7 +48,10 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    prompt describes what is there ("the gravel path continues empty to the church door"), never what to leave out.
    **IMG_4688 first, as the test,** opened for the owner at full size and as a before/after; the other four only after the
    owner's yes, one at a time, each opened. About 5 to 10 minutes each. The cleaned copy is written next to the marked
-   one without the suffix (`IMG_4688.jpg`); the marked original is kept. The owner checks each for leftover people,
+   one without the suffix (`IMG_4688.jpg`); the marked original is kept. **The cleaned copy keeps the photo's metadata:** every
+   field is copied from the Live Photo original (`exiftool -TagsFromFile <heic> -all:all`), and the date, time zone,
+   GPS, camera and lens are compared afterwards. (Checked 2026-12-11: the 20 JPGs match their originals except the
+   time zone, +01:00, which they lack; the owner decides whether it is copied into them.) The owner checks each for leftover people,
    shadows and repeated textures; a rejected one is left out of the showreel rather than patched again and again. `build_showreel.py` gets a list `SWAP`: (template, shot number) to a photo, so no photo appears more
    than about 5 times and never in two shots in a row. Each template's own reel keeps its photos. The end page's
    photo credit stays "Photos and Pixie © Gregory Kirkendall" (the owner's own photos only). `--check-repeats` prints
@@ -84,6 +87,7 @@ Tomo's key (the daily stop is $3).
 
 ## Changelog
 
+- 0.4.1 (2026-12-11): cleaned copies keep the metadata; the JPGs lack only the time zone.
 - 0.4.0 (2026-12-11): step 2b names the Scotland photos and the people removal (waiting for the owner's yes).
 - 0.3.0 (2026-12-11): step 2b, more photos (waiting for the owner's yes).
 - 0.2.0 (2026-12-11): approved by the owner.
