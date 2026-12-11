@@ -1,5 +1,5 @@
 ---
-version: 0.5.0
+version: 0.5.1
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -75,7 +75,9 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    `PLAN_creator_studio_helper.md`): "Make the showreel with all the templates, widescreen and vertical." Tomo starts the
    job, waits, shows the result, and the owner approves by saying yes (the transcript is kept). Each video is opened for
    the owner when it lands.
-5. **Checks before the owner sees them:** `demo.py --check` on both, the title page without any version (OCR), the 9:16
+5. **Checks before the owner sees them:** both finished videos show all 20 templates (owner, 2026-12-11: "as long as
+   the final videos show all the templates"): the chapter list of each has 20 lines, one per template, each checked
+   against a frame at its time; `demo.py --check` on both, the title page without any version (OCR), the 9:16
    one with translucent bars over the top 8% and the bottom 15% on frames from the start, middle and end, and the
    chapter list (one per template, each at least 10 s) written for the YouTube description.
 6. **Commit** the two videos, posters, specs and chapter lists to this repo (tag the next `v0.6.x`); the web page shows
@@ -95,6 +97,8 @@ Tomo's key (the daily stop is $3).
 - The YouTube uploads themselves.
 
 ## Changelog
+
+- 0.5.1 (2026-12-11): step 5 checks that both videos show all 20 templates.
 
 - 0.5.0 (2026-12-11): step 2b done: the Scotland photos swapped into shots whose text names no place.
 
