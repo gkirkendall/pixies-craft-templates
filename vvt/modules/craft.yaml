@@ -1,0 +1,38 @@
+# Pixie's template videos through VVT (vibevidturbo/PLAN_template_videos.md). Studio-only: loaded into the owner's
+# studio with the vvt CLI (vvt/README.md), never part of VVT's own content/. The program is this repo's
+# tools/craft_reel.py, run with the studio's Python (the worker alias craft-python), the craft templates folder
+# (--craft-templates), the footage and music folders (--folder=craft_footage=…, --folder=craft_music=…) and the
+# studio's EffectCraft CLI. One attempt makes one size of one reel.
+module: craft
+version: 1.0.0
+kind: cli
+summary: Pixie's template videos (the showreel), made at full size from the craft templates' own demo specs
+engines:
+  effectcraft: {version: [effectcraft-cli, --version], pattern: 'effectcraft-cli (\d+\.\d+\.\d+)'}
+task_types:
+  - name: reel
+    version: 1
+    summary: One template video at one size (16x9 or 9x16), with its poster frame and chapter list
+    input_schema:
+      type: object
+      required: [which, size]
+      properties:
+        which: {type: string, enum: [showreel], description: "showreel: every template, in the showreel's order"}
+        size: {type: string, enum: ["16x9", "9x16"]}
+    output_schema:
+      type: object
+      properties:
+        reel: {type: string, media: {streams: [video, audio]}, description: "reel.mp4, 1920x1080 or 1080x1920"}
+        reel_poster: {type: string, description: reel_poster.jpg}
+        chapters: {type: string, description: "chapters.txt: one line per template, for the video's description"}
+        spec: {type: string, description: "spec.json: the demo spec the video was made from"}
+    executor:
+      kind: program
+      command: [craft-python, "{{.folders.craft_templates}}/tools/craft_reel.py", "--which={{.which}}", "--size={{.size}}",
+        "--footage={{.folders.craft_footage}}", "--music={{.folders.craft_music}}",
+        '--effectcraft-cli={{program "effectcraft-cli"}}', "--out={{.out}}"]
+      outputs: [reel.mp4, reel_poster.jpg, chapters.txt, spec.json]
+    needs: ["engine:effectcraft>=0.26"]
+    side_effects: local
+    timeout: 7200
+    estimate: {seconds: 1800}

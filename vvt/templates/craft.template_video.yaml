@@ -1,0 +1,42 @@
+# Pixie's template videos (vibevidturbo/PLAN_template_videos.md): the showreel of every template, in one or both
+# sizes, each opened for the owner and kept only after the owner's yes. Studio-only (vvt/README.md).
+template: craft.template_video
+description: >-
+  Makes Pixie's showreel of every craft template at full size: 16:9 for the normal watch page, 9:16 for phones, or
+  both, each with a poster frame and the chapter list for the video's description (one chapter per template). The
+  videos come from the templates' own demo specs, the owner's photos and the showreel's music, so there is nothing to
+  write or choose but the sizes. You see the finished videos and keep them, or reject them with a note; a fix goes in
+  the templates, not in a re-render. Pixie's own videos only: this is not a template for creators.
+parameters:
+  type: object
+  required: [which]
+  additionalProperties: false
+  properties:
+    which:
+      type: string
+      enum: [showreel]
+      default: showreel
+      description: "showreel: every template, in the showreel's order"
+    sizes:
+      type: array
+      minItems: 1
+      maxItems: 2
+      uniqueItems: true
+      items: {type: string, enum: ["16x9", "9x16"]}
+      default: ["16x9", "9x16"]
+      description: "16x9 for the normal video, 9x16 for phones; both by default"
+steps:
+  reel:
+    task_type: craft.reel@1
+    description: Make the video at each size
+    fan_out: {over: "{{params.sizes}}"}
+    inputs: {which: "{{params.which}}", size: "{{item}}"}
+  approve:
+    task_type: core.approve@1
+    role: owner
+    description: Watch the videos; keep them, or reject them with a note saying what is wrong
+    inputs:
+      question: "Here are the showreels, one per size, each with its chapter list. Keep them? If not, say what is wrong; the fix goes in the templates."
+      context: "{{steps.reel.outputs.chapters}}"
+edges:
+  - {tails: [reel], heads: [approve]}
