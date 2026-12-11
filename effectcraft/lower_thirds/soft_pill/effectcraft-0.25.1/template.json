@@ -1,0 +1,123 @@
+{
+  "id": "effectcraft/lower_thirds/soft_pill",
+  "name": "Soft Pill Lower Third",
+  "version": "1.0.0",
+  "app": "effectcraft",
+  "app_min_version": "0.25.1",
+  "built_with": "0.25.1",
+  "tested": [
+    {
+      "version": "0.25.1",
+      "date": "2026-12-11",
+      "result": "pass",
+      "checks": "17/17"
+    }
+  ],
+  "kind": "motion",
+  "category": "lower_thirds",
+  "description": "A rounded pill with a soft shadow grows up from its bottom-left corner with a slight overshoot, a coloured dot pops in at its left end, and the name and the role slide in beside it.",
+  "duration_seconds": 5,
+  "fps": 24,
+  "variants": [
+    {
+      "key": "16x9",
+      "size": [
+        1920,
+        1080
+      ],
+      "file": "templates/soft_pill_16x9.ectemplate",
+      "output": "prores4444"
+    },
+    {
+      "key": "9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "file": "templates/soft_pill_9x16.ectemplate",
+      "output": "prores4444"
+    }
+  ],
+  "controls": [
+    {
+      "name": "Name",
+      "type": "text",
+      "default": "Alex Rivera"
+    },
+    {
+      "name": "Role",
+      "type": "text",
+      "default": "Wildlife Photographer",
+      "description": "Smaller second line; leave empty for none."
+    },
+    {
+      "name": "Name Font",
+      "type": "font",
+      "default": "Montserrat Bold",
+      "description": "Any installed font."
+    },
+    {
+      "name": "Role Font",
+      "type": "font",
+      "default": "Montserrat Regular",
+      "description": "Any installed font."
+    },
+    {
+      "name": "Position",
+      "type": "point",
+      "default": [
+        120,
+        960
+      ],
+      "description": "The pill's bottom-left corner, in frame pixels (9x16: [60, 1640])."
+    },
+    {
+      "name": "Max Width",
+      "type": "number",
+      "default": 60,
+      "description": "Widest it may be before a line shrinks, in % of the frame width (9x16: 80)."
+    },
+    {
+      "name": "Accent",
+      "type": "color",
+      "default": "#ff5a36",
+      "description": "The dot."
+    },
+    {
+      "name": "Pill Colour",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "name": "Name Colour",
+      "type": "color",
+      "default": "#0f1115"
+    },
+    {
+      "name": "Role Colour",
+      "type": "color",
+      "default": "#5a6170"
+    },
+    {
+      "name": "Shadow",
+      "type": "number",
+      "default": 20,
+      "description": "How dark the pill's shadow is, 0 (none) to 100."
+    },
+    {
+      "name": "Duration",
+      "type": "number",
+      "default": 5,
+      "description": "Length of the rendered clip in seconds; it settles away over its last 0.5 s."
+    }
+  ],
+  "fonts": [
+    "Montserrat"
+  ],
+  "tags": [
+    "lower third",
+    "name",
+    "pill",
+    "card"
+  ]
+}

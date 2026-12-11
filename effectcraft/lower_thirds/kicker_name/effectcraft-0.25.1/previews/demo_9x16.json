@@ -1,0 +1,52 @@
+{
+  "footage": "australia",
+  "music": "Relaxing Flute Tune-(SoundEffectsFactory.com)_.mp3",
+  "crossfade": 0.5,
+  "size": "9x16",
+  "poster_at": 2.0,
+  "title_page": "template",
+  "end_page": true,
+  "segments": [
+    {
+      "footage": "uluru",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role · 9x16",
+      "caption_at": "phone"
+    },
+    {
+      "footage": "tjoritja",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": "{root}/effectcraft/lower_thirds/kicker_name/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width · 9x16",
+      "caption_at": "phone"
+    },
+    {
+      "footage": "sydney_cove",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": {
+            "Accent": "#ffd23f"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Yellow accent · 9x16",
+      "caption_at": "phone"
+    }
+  ]
+}

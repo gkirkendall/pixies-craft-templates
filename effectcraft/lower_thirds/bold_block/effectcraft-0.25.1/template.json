@@ -1,0 +1,119 @@
+{
+  "id": "effectcraft/lower_thirds/bold_block",
+  "name": "Bold Block Lower Third",
+  "version": "1.0.0",
+  "app": "effectcraft",
+  "app_min_version": "0.25.1",
+  "built_with": "0.25.1",
+  "tested": [
+    {
+      "version": "0.25.1",
+      "date": "2026-12-11",
+      "result": "pass",
+      "checks": "16/16"
+    }
+  ],
+  "kind": "motion",
+  "category": "lower_thirds",
+  "description": "A solid dark block wipes in from the left, the heavy capital name slams up inside it, and an accent tag carrying the role in capitals pops up under the name.",
+  "duration_seconds": 5,
+  "fps": 24,
+  "variants": [
+    {
+      "key": "16x9",
+      "size": [
+        1920,
+        1080
+      ],
+      "file": "templates/bold_block_16x9.ectemplate",
+      "output": "prores4444"
+    },
+    {
+      "key": "9x16",
+      "size": [
+        1080,
+        1920
+      ],
+      "file": "templates/bold_block_9x16.ectemplate",
+      "output": "prores4444"
+    }
+  ],
+  "controls": [
+    {
+      "name": "Name",
+      "type": "text",
+      "default": "Alex Rivera"
+    },
+    {
+      "name": "Role",
+      "type": "text",
+      "default": "Wildlife Photographer",
+      "description": "Shown in capitals in the accent tag; leave empty for no tag."
+    },
+    {
+      "name": "Name Font",
+      "type": "font",
+      "default": "Montserrat Black",
+      "description": "Any installed font."
+    },
+    {
+      "name": "Role Font",
+      "type": "font",
+      "default": "Space Mono Bold",
+      "description": "Any installed font."
+    },
+    {
+      "name": "Position",
+      "type": "point",
+      "default": [
+        120,
+        964
+      ],
+      "description": "The block's bottom-left corner, in frame pixels (9x16: [60, 1640])."
+    },
+    {
+      "name": "Max Width",
+      "type": "number",
+      "default": 60,
+      "description": "Widest it may be before a line shrinks, in % of the frame width (9x16: 80)."
+    },
+    {
+      "name": "Accent",
+      "type": "color",
+      "default": "#ffd23f",
+      "description": "The tag."
+    },
+    {
+      "name": "Block Colour",
+      "type": "color",
+      "default": "#141518"
+    },
+    {
+      "name": "Name Colour",
+      "type": "color",
+      "default": "#ffffff"
+    },
+    {
+      "name": "Tag Text Colour",
+      "type": "color",
+      "default": "#141518"
+    },
+    {
+      "name": "Duration",
+      "type": "number",
+      "default": 5,
+      "description": "Length of the rendered clip in seconds; it wipes away over its last 0.45 s."
+    }
+  ],
+  "fonts": [
+    "Montserrat",
+    "Space Mono"
+  ],
+  "tags": [
+    "lower third",
+    "name",
+    "block",
+    "bold",
+    "tag"
+  ]
+}

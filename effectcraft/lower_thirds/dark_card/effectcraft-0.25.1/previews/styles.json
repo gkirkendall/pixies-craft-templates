@@ -1,0 +1,35 @@
+{
+  "footage": "australia",
+  "background": "port_campbell",
+  "columns": 3,
+  "cells": [
+    {
+      "label": "Name and role",
+      "values": {}
+    },
+    {
+      "label": "Name only",
+      "values": {
+        "Role": ""
+      }
+    },
+    {
+      "label": "Long name and role",
+      "values": "{root}/effectcraft/lower_thirds/dark_card/effectcraft-0.25.1/examples/long.values.json"
+    },
+    {
+      "label": "White card, mint underline",
+      "values": {
+        "Accent": "#46e5b7",
+        "Card Colour": "#ffffff",
+        "Name Colour": "#0f1115",
+        "Role Colour": "#5a6170"
+      }
+    },
+    {
+      "label": "9x16",
+      "values": {},
+      "variant": "9x16"
+    }
+  ]
+}

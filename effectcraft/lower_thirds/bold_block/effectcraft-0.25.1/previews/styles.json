@@ -1,0 +1,35 @@
+{
+  "footage": "australia",
+  "background": "port_campbell",
+  "columns": 3,
+  "cells": [
+    {
+      "label": "Name and role",
+      "values": {}
+    },
+    {
+      "label": "Name only",
+      "values": {
+        "Role": ""
+      }
+    },
+    {
+      "label": "Long name and role",
+      "values": "{root}/effectcraft/lower_thirds/bold_block/effectcraft-0.25.1/examples/long.values.json"
+    },
+    {
+      "label": "White block, orange tag",
+      "values": {
+        "Accent": "#ff5a36",
+        "Block Colour": "#ffffff",
+        "Name Colour": "#141518",
+        "Tag Text Colour": "#ffffff"
+      }
+    },
+    {
+      "label": "9x16",
+      "values": {},
+      "variant": "9x16"
+    }
+  ]
+}

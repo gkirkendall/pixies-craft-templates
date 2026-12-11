@@ -1,0 +1,32 @@
+{
+  "footage": "australia",
+  "background": "port_campbell",
+  "columns": 3,
+  "cells": [
+    {
+      "label": "Name and role",
+      "values": {}
+    },
+    {
+      "label": "Name only",
+      "values": {
+        "Role": ""
+      }
+    },
+    {
+      "label": "Long name and role",
+      "values": "{root}/effectcraft/lower_thirds/kicker_name/effectcraft-0.25.1/examples/long.values.json"
+    },
+    {
+      "label": "Yellow accent",
+      "values": {
+        "Accent": "#ffd23f"
+      }
+    },
+    {
+      "label": "9x16",
+      "values": {},
+      "variant": "9x16"
+    }
+  ]
+}

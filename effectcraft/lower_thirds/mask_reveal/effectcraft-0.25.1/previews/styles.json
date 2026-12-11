@@ -1,0 +1,33 @@
+{
+  "footage": "australia",
+  "background": "port_campbell",
+  "columns": 3,
+  "cells": [
+    {
+      "label": "Name and role",
+      "values": {}
+    },
+    {
+      "label": "Name only",
+      "values": {
+        "Role": ""
+      }
+    },
+    {
+      "label": "Long name and role",
+      "values": "{root}/effectcraft/lower_thirds/mask_reveal/effectcraft-0.25.1/examples/long.values.json"
+    },
+    {
+      "label": "Mint sweep (shown mid-sweep)",
+      "values": {
+        "Accent": "#46e5b7"
+      },
+      "time": 0.45
+    },
+    {
+      "label": "9x16",
+      "values": {},
+      "variant": "9x16"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "footage": "australia",
+  "music": "Relaxing Flute Tune-(SoundEffectsFactory.com)_.mp3",
+  "crossfade": 0.5,
+  "size": "9x16",
+  "poster_at": 2.0,
+  "title_page": "template",
+  "end_page": true,
+  "segments": [
+    {
+      "footage": "uluru",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role · 9x16",
+      "caption_at": "phone"
+    },
+    {
+      "footage": "tjoritja",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": "{root}/effectcraft/lower_thirds/dark_card/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width · 9x16",
+      "caption_at": "phone"
+    },
+    {
+      "footage": "sydney_cove",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": {
+            "Accent": "#46e5b7",
+            "Card Colour": "#ffffff",
+            "Name Colour": "#0f1115",
+            "Role Colour": "#5a6170"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "White card, mint underline · 9x16",
+      "caption_at": "phone"
+    }
+  ]
+}

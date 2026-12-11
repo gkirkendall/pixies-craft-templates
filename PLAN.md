@@ -1283,3 +1283,49 @@ Discord), so the templates, the web page and the releases stay public.
    GitHub Support can remove them on request (offered to the owner, not done unasked).
 
 *Stop:* no `SKILL.md` in any commit of the public repo; the skill in the private repo; the web page and releases still work.
+
+## LT3 and CAP1: seven lower thirds and word-by-word captions. APPROVED 2026-12-11 ("approved")
+
+**Why:** the Vatrium Creator Studio's template catalog (`vatrium/TEMPLATE_CATALOG.md` 1.1.0). The owner looked at a visual tour
+of HeyGen Hyperframes examples (Apache-2.0) on 2026-12-11 and picked "all the word by word captions" and "Lower Thirds - all
+but Neon Border", then approved building them here. The Hyperframes compositions are the reference for look and motion only:
+each template is made fresh with `build/build.py`, no Hyperframes file or code is copied (SKILL.md: copy style and ideas, never
+files).
+
+**LT3, seven lower thirds** (`effectcraft/lower_thirds/<name>/effectcraft-0.25.1/`, the installed CLI's version):
+
+| Template | Reference | Look and motion |
+|---|---|---|
+| `clean_bar` | `lt-clean-bar` | White card with rounded corners and a soft shadow, an accent tab on its left edge; the card wipes open left to right, the tab grows downward, name then role rise into place; out: drops a little and fades |
+| `kicker_name` | `lt-kicker-name` | No card: a small accent tag (kicker) above a heavy name, a line drawn under it, the role below |
+| `soft_pill` | `lt-soft-pill` | A rounded white pill with a status dot, name and role; pops in with a scale overshoot |
+| `side_rule` | `lt-side-rule` | No card: a vertical accent bar, a tall condensed name, the role in small capitals; text shadow for footage |
+| `bold_block` | `lt-bold-block` | A dark block wipes in, the capital name slams up, an accent tag pops beside it |
+| `dark_card` | `lt-dark-card` | A charcoal card, name with an accent underline that draws itself, role; slides up. Close to `basic`: built anyway as picked, the README says how they differ |
+| `mask_reveal` | `lt-mask-reveal` | No card: an accent band sweeps across and the heavy name is revealed behind it; the role fades up |
+
+Common to all: controls **Name**, **Role**, **Name Font**, **Role Font** (FONT1), **Accent** (a colour); both sizes (`16x9`, `9x16`)
+from one `build.py`, placed bottom left inside the phone-safe area on 9x16; ProRes 4444 with alpha; 5 s at 24 fps (in by about
+0.8 s, out from about 4.4 s, empty first and last frames); fonts from `fonts/` or shipped with EffectCraft (Inter, Montserrat,
+League Gothic). Each gets `tests/run.py` (empty at start and end, timing, the card or rule holds the text, text read back with
+tesseract, `font_checks`), a README, an example values file, a style-sheet cell and a demo, as every template here.
+
+**CAP1, word-by-word captions** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`): one template with a **Style**
+dropdown of six: Pill (`caption-pill-karaoke`), Highlight (`caption-highlight`), Slam (`caption-kinetic-slam`), Emoji Pop
+(`caption-emoji-pop`), Editorial (`caption-editorial-emphasis`), Gradient (`caption-gradient-fill`). The words and their times
+come in one text control (one word per line with its start time in seconds, as VVT's voice step gives them); the template
+splits them into short lines and highlights the word being spoken. Its exact design is written here after LT3, before it is
+built; a style that EffectCraft cannot draw is reported with a proposed fix, not dropped silently.
+
+**Order:** `clean_bar` first, shown to the owner as a still and a clip; then the other six; then CAP1. Then `catalog.py`, the
+page, and a release (`release.py --publish`), and `CRAFT_COMMIT` in `vatrium-creator-studio/VERSIONS.lock`.
+
+**LT3 status (2026-12-11): done.** All seven built with EffectCraft 0.25.1; the owner approved Clean Bar ("yes, looks right") and
+then the other six ("they look right"). Shared pieces: `tools/ltbuild.py` (timing functions, text colour, shadow, Essential
+Graphics) and `tools/lttest.py` (the shared checks; each `tests/run.py` names only its differences). `tools/fontcheck.py` takes an
+`other` font, as several lower thirds default to Montserrat Bold (they swap in Inter Bold). Tests 16–17 per template, all pass;
+style sheets and demo reels (16x9 and 9x16) made. Found on the way: tesseract reads a lower third reliably only one text at a time,
+with the card's edge cut away (light-only and dark-only lettering); Mask Reveal's matte showed a sliver of the name at 0 s and on
+the last frame (fixed: it starts and ends closed); Bold Block's name showed past the block while it opened (fixed: the block opens
+faster, the name comes later). The Title template's style sheet, stale since its 1.2.0, was remade. Not yet tested with
+EffectCraft 0.26.0 (the latest release, 2026-11-29): run `verify.py` with it once CAP1 is done.
