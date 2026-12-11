@@ -63,8 +63,12 @@ def validate(value, schema, path="$"):
     return errors
 
 
+# Font folders not named after their family.
+FONT_FOLDERS = {"C059": "c059_new_century_schoolbook"}
+
+
 def font_folder(family):
-    return ROOT / "fonts" / re.sub(r"[^a-z0-9]+", "_", family.lower()).strip("_")
+    return ROOT / "fonts" / FONT_FOLDERS.get(family, re.sub(r"[^a-z0-9]+", "_", family.lower()).strip("_"))
 
 
 def slider_values(node, name):

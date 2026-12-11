@@ -28,6 +28,7 @@ Check out the [catalogue page](https://gkirkendall.github.io/pixies-craft-templa
 <!-- catalog:start -->
 | Template | App | Kind | Sizes | Tested with | Description |
 |---|---|---|---|---|---|
+| [Word Captions](effectcraft/captions/word_captions/) | effectcraft | motion | 16x9, 9x16 | 0.25.1–0.26.0 | Word-by-word captions: short lines of a voice's words, the word being spoken picked out in one of five styles. |
 | [Corner Logo](effectcraft/logos/corner_logo/) | effectcraft | motion | 16x9, 9x16 | 0.13.0–0.26.0 | A logo of any shape fitted in a square box in a chosen corner; it fades and rises in, and fades out by the end. |
 | [Basic Lower Third](effectcraft/lower_thirds/basic/) | effectcraft | motion | 16x9, 9x16 | 0.13.0–0.26.0 | A dark bar with a title and subtitle slides in from the left, holds, and fades out; the bar fits the text. |
 | [Bold Block Lower Third](effectcraft/lower_thirds/bold_block/) | effectcraft | motion | 16x9, 9x16 | 0.25.1–0.26.0 | A solid dark block wipes in from the left, the heavy capital name slams up inside it, and an accent tag carrying the role in capitals pops up under the name. |

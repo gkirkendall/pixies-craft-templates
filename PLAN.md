@@ -1397,7 +1397,15 @@ credited, as image layers); (3) the Expression Selector reads `textIndex` per wo
 *Step 0 results (2026-12-11):* (1) works: a hidden text layer measures its expression's text; (3) works: one word coloured by
 `textIndex`. (2) fails: colour emoji draw blank. Owner: fix it, not a workaround, so Emoji Pop waits for ECPATCH2 and CAP1
 ships Pill, Highlight, Slam, Editorial and Gradient first. Word times come from the VVT step in
-`vibevidturbo/PLAN_word_times.md` (draft); until then the tests use hand-written times.
+`vibevidturbo/PLAN_word_times.md` (approved 2026-12-11); until then the tests use hand-written times.
+
+**CAP1 status (2026-12-11): five styles built** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`, 1.0.0): Pill,
+Highlight, Slam, Editorial, Gradient; tests 48/48 on EffectCraft 0.25.1 and 0.26.0; style sheet made; quick 16x9 and 9x16
+preview clips shown to the owner (not committed, no demo reel). As built, differing from the design above: a Serif Font
+control for Editorial (C059 Bold) beside Font (Montserrat ExtraBold); a Spoken Colour control (the word on Highlight's
+marker); 9x16 defaults to 2 words per line (3 shrank too much at 62 % width); Editorial's unspoken words at 55 % (35 % vanished
+over a bright photo); a word is spoken until the next starts, at most 1 s, and a line's last word holds 0.8 s; Max Width counts
+the pill's padding. Emoji Pop waits for ECPATCH2.
 
 *Tests (`tests/run.py`):* per style, nothing before the first word or after the last; at the middle of chosen words, the line
 read back by tesseract and the spoken word's box (tesseract's word box) holding the style's colour; Slam shows exactly the
