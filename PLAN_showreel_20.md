@@ -71,6 +71,11 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    studio folders; template `craft.template_video` with params `which` (`showreel` or a template id) and `size`
    (`16x9`, `9x16`, `both`), and an approval step that shows the finished video before it is kept. It stays a studio-only
    template (the creators' studio is not offered it; it makes Pixie's own videos). The studio is then pinned to it.
+   **3 DONE (2026-12-11):** `vibevidturbo/PLAN_template_videos.md` (complete): `tools/craft_reel.py`, `vvt/` (module
+   `craft`, template `craft.template_video`, loaded only into the owner's studio), VVT v1.8.62's worker `--folder` and
+   `--program`, studio-rs `--vvt-worker-folder`, the studio repinned (`v0.1.8`). The videos come out at full size
+   (1920x1080, 1080x1920; the October ones are 720p). A two-template 9x16 test reel made with the studio's runtime
+   passed `--check` and was opened for the owner.
 4. **Tomo makes the two showreels**, asked through Tomo's route (until Tomo's ears and voice are built, step 3 of
    `PLAN_creator_studio_helper.md`): "Make the showreel with all the templates, widescreen and vertical." Tomo starts the
    job, waits, shows the result, and the owner approves by saying yes (the transcript is kept). Each video is opened for
