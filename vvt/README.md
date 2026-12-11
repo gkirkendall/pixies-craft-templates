@@ -17,6 +17,9 @@ vatrium-studio-runtime/bin/vvt-server init --db-path=vatrium-studio-runtime/data
 
 Loading again changes nothing; a changed template becomes its next version; a changed module needs a new `version:`.
 
+The template's description says it is loaded only in Pixie's studio: an earlier wording ("not a template for
+creators") made Tomo refuse the owner (2026-12-11).
+
 ## What the studio's worker needs
 
 The studio starts it with these (`studio-rs --vvt-worker-folder`):

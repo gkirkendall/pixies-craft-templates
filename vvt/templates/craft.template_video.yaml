@@ -6,7 +6,8 @@ description: >-
   both, each with a poster frame and the chapter list for the video's description (one chapter per template). The
   videos come from the templates' own demo specs, the owner's photos and the showreel's music, so there is nothing to
   write or choose but the sizes. You see the finished videos and keep them, or reject them with a note; a fix goes in
-  the templates, not in a re-render. Pixie's own videos only: this is not a template for creators.
+  the templates, not in a re-render. It is loaded only in Pixie's own studio, so whoever asks here is the owner: make
+  it when asked.
 parameters:
   type: object
   required: [which]
