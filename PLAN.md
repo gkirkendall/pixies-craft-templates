@@ -1193,7 +1193,7 @@ left alone as not a small fix). In the build, moving the slider still writes 0�
 it will work as designed. That is not a bug": the 0–100 slider is meant as a percent, and the pixels are our templates'
 choice. So the fix is SLIDER1 alone, next.
 
-## ECPATCH2: colour emoji in EffectCraft, offered upstream. DRAFT 2026-12-11 (owner: "yes" to writing it; not approved)
+## ECPATCH2: colour emoji in EffectCraft, offered upstream. APPROVED 2026-12-11 (owner: "yes")
 
 **Why:** CAP1's Emoji Pop style needs colour emoji, and EffectCraft 0.25.1 draws them blank (step 0 probe, 2026-12-11: "pizza
 🍕 time" rendered with a gap). The cause, from the source (`crates/text/src/fonts.rs`, `fallback_for`): a character the
