@@ -1,0 +1,70 @@
+---
+version: 0.1.0
+status: DRAFT, waiting for the owner's approval
+---
+
+# The new showreel, made by Tomo (16:9 and 9:16)
+
+## What the owner asked (2026-12-11)
+
+- "I would like Tomo to start creating the Pixie Template Videos, No supported verions of Effectcraft in the videos this
+  time". Asked where: "The title page". Then about the outro: "possibly the outro as well".
+- The first video: "13 Free Motion Templates for EffectCraft (Showreel, Vertical)" (YouTube `-0gY3-g0wYc`), "in 16:9
+  and 9:16". "Change it to include the new effects".
+
+## What was checked
+
+- **Version text on the title page:** "For EffectCraft 0.13–0.25.1 (tested)" comes from `tools/demo.py` `title_page()`,
+  on every reel that has a title page (the showreels, every template's own reel, the trip kit).
+- **Version text on the outro:** none. `end_page()` shows the credits, three links (templates, ArtCraft,
+  getartcraft.com/apps/effectcraft), the sponsor and the independent-project line. **Proposed: the outro stays as it is.**
+  The owner's "possibly" is answered by this check; say if some other line should go.
+- **Which effects are new:** the showreel (`tools/build_showreel.py` `ORDER`, `ORDER_9X16`) has the 13 templates of
+  October. Seven lower thirds were added since, each with its own reel: Bold Block, Clean Bar, Dark Card, Kicker Name,
+  Mask Reveal, Side Rule, Soft Pill. The new showreel has **20 templates** (Word Captions is a pro template and stays out).
+- **Length:** today's showreels run 200 s (16:9) and 201.5 s (9:16). With 20 templates at about 14 s each they will run
+  about 5 minutes. The 9:16 one is already laid out for the YouTube watch page (8–85% band), which is right for a vertical
+  video over 3 minutes.
+- **Tomo cannot make it today:** Tomo works only through the studio's VVT tools, and `demo.py` is not one of them.
+
+## The steps
+
+1. **The title page loses the version line** (`tools/demo.py`): the line "For EffectCraft … (tested)" is removed; the
+   EffectCraft links stay. The title page's layout closes up the gap. Applies to every reel made from now on; the reels
+   already published are not re-made by this step. The tests that read the title page (`tools/tests/test_pages.py`,
+   OCR) are updated.
+2. **The showreel order takes the seven new lower thirds**, in both orders, after the existing lower thirds, so the
+   lower thirds stay one chapter group. The 9:16 order still opens on the lower thirds (frame 0 names the video). The
+   title page's count is computed ("20 free motion templates"). Each template keeps its own reel's shots.
+3. **A VVT template for template videos** (in `vibevidturbo`, its own plan file `PLAN_template_videos.md`, written with
+   this one's approval): module `craft` with one task, `reel`, a program executor that runs `build_showreel.py` (or a
+   template's own demo spec) and `demo.py` with the studio's EffectCraft CLI 0.26.0, footage and music from fixed
+   studio folders; template `craft.template_video` with params `which` (`showreel` or a template id) and `size`
+   (`16x9`, `9x16`, `both`), and an approval step that shows the finished video before it is kept. It stays a studio-only
+   template (the creators' studio is not offered it; it makes Pixie's own videos). The studio is then pinned to it.
+4. **Tomo makes the two showreels**, asked through Tomo's route (until Tomo's ears and voice are built, step 3 of
+   `PLAN_creator_studio_helper.md`): "Make the showreel with all the templates, widescreen and vertical." Tomo starts the
+   job, waits, shows the result, and the owner approves by saying yes (the transcript is kept). Each video is opened for
+   the owner when it lands.
+5. **Checks before the owner sees them:** `demo.py --check` on both, the title page without any version (OCR), the 9:16
+   one with translucent bars over the top 8% and the bottom 15% on frames from the start, middle and end, and the
+   chapter list (one per template, each at least 10 s) written for the YouTube description.
+6. **Commit** the two videos, posters, specs and chapter lists to this repo (tag the next `v0.6.x`); the web page shows
+   the new showreel. Uploading to YouTube is the owner's: replace or add, the owner's choice. A title for the new upload
+   is proposed: "20 Free Motion Templates for EffectCraft (Showreel) | Pixie's Craft Templates" and "(Showreel,
+   Vertical)".
+
+## Cost
+
+No paid generation: everything renders locally with EffectCraft. Tomo's own model calls: about $0.30 to $0.60 on
+Tomo's key (the daily stop is $3).
+
+## Not in this plan
+
+- Re-making the 20 templates' own reels without the version line: the next request, if wanted, through the same VVT
+  template (one at a time, each approved).
+- The YouTube uploads themselves.
+
+## Changelog
+
+- 0.1.0 (2026-12-11): first draft.
