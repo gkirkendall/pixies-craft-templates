@@ -1351,4 +1351,4 @@ faster, the name comes later). The Title template's style sheet, stale since its
 EffectCraft 0.26.0 check (owner, 2026-12-11: "Check v0.26 now, before any more build take place"): all 20 templates pass with
 the official 0.26.0 release (`verify.py --all --effectcraft-cli`, macOS universal build, Developer ID team DJ6XS33FX8), with
 no changes, the same check counts as on their own versions. Templates stay authored on 0.25.1 (the studio's pin) until
-the studio moves to 0.26.0, noted in `vatrium/PLAN.md` (owner, 2026-12-11: "Make a note to pin to v26").
+the studio moves to 0.26.0, noted in `vatrium/PLAN.md` (owner, 2026-12-11: "Make a note to pin to v26"). **The studio moved to 0.26.0 on 2026-12-11** (owner: "Get the studio on 0.26.0"): new templates are authored on 0.26.0.
