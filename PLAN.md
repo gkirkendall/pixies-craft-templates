@@ -1399,7 +1399,7 @@ credited, as image layers); (3) the Expression Selector reads `textIndex` per wo
 ships Pill, Highlight, Slam, Editorial and Gradient first. Word times come from the VVT step in
 `vibevidturbo/PLAN_word_times.md` (approved 2026-12-11); until then the tests use hand-written times.
 
-**CAP1 status (2026-12-11): five styles built** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`, 1.0.0): Pill,
+**CAP1 status (2026-12-11): five styles built, approved by the owner ("approved", after the preview clips)** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`, 1.0.0): Pill,
 Highlight, Slam, Editorial, Gradient; tests 48/48 on EffectCraft 0.25.1 and 0.26.0; style sheet made; quick 16x9 and 9x16
 preview clips shown to the owner (not committed, no demo reel). As built, differing from the design above: a Serif Font
 control for Editorial (C059 Bold) beside Font (Montserrat ExtraBold); a Spoken Colour control (the word on Highlight's
