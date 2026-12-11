@@ -40,7 +40,7 @@ def main():
 
     with tempfile.TemporaryDirectory() as tmp:
         for version, folder, warns in (("0.13.0", "effectcraft-0.13", False), ("0.14.0", "effectcraft-0.13", False),
-                                       ("0.15.0", "effectcraft-0.13", True)):
+                                       ("99.0.0", "effectcraft-0.13", True)):   # above every tested version (0.15.0 was, until it was tested)
             code, out, err = run("render.py", TEMPLATE, "--which", "--effectcraft-cli", stand_in(tmp, version))
             ok = code == 0 and out.split()[0].endswith(folder) and ("warning" in err) == warns
             check(f"render on {version}", ok, f"{out}{err}")

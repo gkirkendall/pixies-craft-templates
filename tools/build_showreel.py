@@ -23,12 +23,17 @@ MUSIC = "Relaxing Flute Tune-(SoundEffectsFactory.com)_.mp3"
 CROSSFADE, TITLE_SECONDS = 0.5, 3
 # (folder key, template folder) in showreel order. The chapters are one per template (each runs 14 s or more; YouTube wants 10 s).
 ORDER = [("locator", "maps/locator"), ("route_leg", "maps/route_leg"), ("basic", "lower_thirds/basic"),
-         ("box_wipe", "lower_thirds/box_wipe"), ("fill_frame", "utility/fill_frame"), ("glint", "overlays/glint"),
+         ("box_wipe", "lower_thirds/box_wipe"),
+         # The seven lower thirds added since October (PLAN_showreel_20.md step 2), kept with the other lower thirds.
+         ("bold_block", "lower_thirds/bold_block"), ("clean_bar", "lower_thirds/clean_bar"), ("dark_card", "lower_thirds/dark_card"),
+         ("kicker_name", "lower_thirds/kicker_name"), ("mask_reveal", "lower_thirds/mask_reveal"), ("side_rule", "lower_thirds/side_rule"),
+         ("soft_pill", "lower_thirds/soft_pill"), ("fill_frame", "utility/fill_frame"), ("glint", "overlays/glint"),
          ("glint_set", "overlays/glint_set"), ("corner_logo", "logos/corner_logo"), ("title", "titles/title"),
          ("animated_title", "titles/animated_title"), ("typewriter", "titles/typewriter"), ("credits", "titles/credits"),
          ("sign_off", "titles/sign_off")]
 # The 9x16 showreel opens on the lower thirds (owner, 2026-10-24): the Locator and Route Leg insets would cover its heading
-ORDER_9X16 = [ORDER[2], ORDER[3], ORDER[0], ORDER[1]] + ORDER[4:]
+LOWER_THIRDS = [o for o in ORDER if o[1].startswith("lower_thirds/")]
+ORDER_9X16 = LOWER_THIRDS + [o for o in ORDER if o not in LOWER_THIRDS]
 SHOWREEL_HEADING = "Showreel"   # the 9x16 reel's heading second line (demo.py "heading": shown from the first frame)
 HEADER_SIZES = {24, 45}   # the 9x16 opening header's two Animated Title overlays (Size 24 and 45)
 
@@ -42,6 +47,10 @@ def is_header(overlay):
 
 
 WATCH_LIFT = {"title": -260, "corner_logo": -230}   # bottom-placed overlays lifted (px) to end near 82% of the height
+# The lower thirds added since October sit just above the Shorts line (their 9x16 defaults); on the watch page their role line
+# touched 85% (test render, 2026-12-11), so they are lifted to end near 81%.
+WATCH_LIFT_LOWER_THIRDS = {"bold_block", "clean_bar", "dark_card", "kicker_name", "mask_reveal", "side_rule", "soft_pill"}
+WATCH_LIFT_LT = -90
 WATCH_DROP = 110                                    # top-placed overlays and map insets lowered (px) to start near 8.5%
 
 
@@ -72,6 +81,8 @@ def watch_page(seg):
     top_left, extra = False, []
     for o in list(seg.get("overlays", [])):
         v, name = o.get("values"), o["template"].rsplit("/", 1)[-1]
+        if name in WATCH_LIFT_LOWER_THIRDS:
+            o["dy"] = WATCH_LIFT_LT
         if name in ("locator", "route_leg") and "card" not in seg:
             o["dy"] = WATCH_DROP   # the inset card sits in the top right
         if not isinstance(v, dict):
@@ -110,8 +121,8 @@ def shots(key, folder, size, opening=False):
         seg = json.loads(json.dumps(seg))
         if i == 0 and size == "9x16":
             headers = [o for o in seg.get("overlays", []) if is_header(o)]
-            if len(headers) != 2:
-                sys.exit(f"{key}: expected the 9x16 opening header (2 overlays) on the first shot, found {len(headers)}")
+            if len(headers) not in (0, 2):   # 0: a reel made since November, which opens on its title page instead
+                sys.exit(f"{key}: expected the 9x16 opening header (2 overlays) on the first shot, or none; found {len(headers)}")
             seg["overlays"] = [o for o in seg["overlays"] if not is_header(o)]   # the reel's own "heading" replaces them
         if seg.get("caption"):
             seg["caption"] = seg["caption"].removesuffix(" · 9x16")

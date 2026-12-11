@@ -28,10 +28,10 @@ demo.json:
     {"clip": PATH, "start": T, "seconds": S}                         an excerpt of a finished video (its sound is dropped), e.g. a
                     template's demo, for the showreel
   V is a values dict, a values-file path, or {"file": path, "set": {...}} (a file with some values changed).
-  title_page  "template" (a template's own reel: its name, version, the EffectCraft versions it was tested with and links, from
+  title_page  "template" (a template's own reel: its name, version and the EffectCraft links, from
               template.json) or "collection" (the showreel: all the templates); 3 s before the first segment. Or an object for a
               reel of something else (the trip video kit's preview): {"name": "Trip Video", "line": "A ready-made EffectCraft project",
-              "templates": ["effectcraft/maps/route_leg", ...]}, the templates it uses (for the tested versions and the credits)
+              "templates": ["effectcraft/maps/route_leg", ...]}, the templates it uses (for the credits)
   credit_photos  the end page's photo credit line (default: Pixie's own photos); e.g. "Photos: Pixabay (see CREDITS.md)"
   end_page    true: the credits (photos, music, maps, fonts), the links (templates, ArtCraft, EffectCraft), the sponsor and the
               independent-project line, 4 s after the last segment (PLAN.md, DEMO2). A clip of a reel with a title page starts after it.
@@ -281,12 +281,9 @@ class Demo:
         return out
 
     def title_page(self):
-        """The reel's title page: the template (or collection), its version, the EffectCraft versions tested and their links."""
+        """The reel's title page: the template (or collection), its version and EffectCraft's links (no EffectCraft versions)."""
+        # No EffectCraft versions on the title page (owner, 2026-12-11, PLAN_showreel_20.md step 1): the template pages list them.
         fs = self.templates()
-        # A folder that has no pass yet (a new one, while verify makes its first demo) counts from the version it was built with.
-        ranges = [f.tested_range() or (f.built_with, f.built_with) for f in fs]
-        low, high = min((r[0] for r in ranges), key=versions.parse), max((r[1] for r in ranges), key=versions.parse)
-        tested = f"For EffectCraft {low if low == high else f'{low}–{high}'} (tested)"
         if isinstance(self.spec["title_page"], dict):
             tp = self.spec["title_page"]
             head = [(NAME, 34, "SemiBold", LIGHT, 0), (tp["name"], 76, "Bold", WHITE, 18), (tp["line"], 36, "Medium", LIGHT, 30)]
@@ -297,7 +294,7 @@ class Demo:
             head = [(NAME, 34, "SemiBold", LIGHT, 0), (m["name"], 76, "Bold", WHITE, 18),
                     (f"Template version {m['version']}", 36, "Medium", LIGHT, 30)]
         tail = [("Showreel", 144, SHOWREEL_FONT, WHITE, 40)] if self.spec["title_page"] == "collection" else []
-        return head + [(tested, 34, "Regular", LIGHT, 14), (EFFECTCRAFT_LINKS, 30, "Regular", LINK, 34)] + tail
+        return head + [(EFFECTCRAFT_LINKS, 30, "Regular", LINK, 34)] + tail
 
     def fonts_set(self):
         """Font families this reel's values pick ("Montserrat Bold" → Montserrat), found by their folder in fonts/."""

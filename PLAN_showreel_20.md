@@ -1,6 +1,6 @@
 ---
-version: 0.1.0
-status: DRAFT, waiting for the owner's approval
+version: 0.3.0
+status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
 # The new showreel, made by Tomo (16:9 and 9:16)
@@ -36,6 +36,14 @@ status: DRAFT, waiting for the owner's approval
 2. **The showreel order takes the seven new lower thirds**, in both orders, after the existing lower thirds, so the
    lower thirds stay one chapter group. The 9:16 order still opens on the lower thirds (frame 0 names the video). The
    title page's count is computed ("20 free motion templates"). Each template keeps its own reel's shots.
+2b. **More photos, so the showreel isn't repetitive** (owner, 2026-12-11: "To keep it from getting too repetitive";
+   added after approval, waiting for the owner's yes). Today 63 shots share the seven Australia photos: Uluru 17 times,
+   Tjoritja 14, Sydney Cove 13. The owner adds about 10 to 15 of their own photos to `~/projects/craft-templates-footage/`
+   (a new folder `showreel/`), people for the lower thirds and places for the rest, portrait ones for the vertical
+   version. `build_showreel.py` gets a list `SWAP`: (template, shot number) to a photo, so no photo appears more
+   than about 5 times and never in two shots in a row. Each template's own reel keeps its photos. The end page's
+   photo credit stays "Photos and Pixie © Gregory Kirkendall" (the owner's own photos only). `--check-repeats` prints
+   each photo's count and fails on two in a row.
 3. **A VVT template for template videos** (in `vibevidturbo`, its own plan file `PLAN_template_videos.md`, written with
    this one's approval): module `craft` with one task, `reel`, a program executor that runs `build_showreel.py` (or a
    template's own demo spec) and `demo.py` with the studio's EffectCraft CLI 0.26.0, footage and music from fixed
@@ -67,4 +75,6 @@ Tomo's key (the daily stop is $3).
 
 ## Changelog
 
+- 0.3.0 (2026-12-11): step 2b, more photos (waiting for the owner's yes).
+- 0.2.0 (2026-12-11): approved by the owner.
 - 0.1.0 (2026-12-11): first draft.

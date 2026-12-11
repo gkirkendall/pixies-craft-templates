@@ -7,7 +7,7 @@ tesseract (brew install tesseract).
 Every reel and video has both pages: the template reels, the showreel, the trip demo and the trip video kit's preview; a
 9x16 reel (a Short) opens straight on the effect, with no title page, and still ends on the end page. Checks, on
 Box Wipe's reel and the showreel: the title page (1.5 s in) names the template (or "Craft Templates"), the template
-version from template.json and the EffectCraft versions it was tested with, and EffectCraft's links; the end page (1.5 s before
+version from template.json and EffectCraft's links (reels made after 2026-12-11 show no EffectCraft versions; the showreel is checked for that); the end page (1.5 s before
 the end) has the credits, the links to the templates, ArtCraft and EffectCraft, the PixBack sponsor line and getpixback.com, and
 the independent-project line. Every reel with a title page has one, and every reel ends on an end page.
 """
@@ -60,7 +60,7 @@ def main():
     m = folder.manifest
     with tempfile.TemporaryDirectory() as tmp:
         title = read(BOX_WIPE / "previews" / "demo.mp4", 1.5, tmp)
-        want = [m["name"], f"Template version {m['version']}", f"For EffectCraft {folder.range_text().replace(chr(0x2013), '-')} (tested)",   # tesseract reads the range's en-dash as a hyphen
+        want = [m["name"], f"Template version {m['version']}",
                 "getartcraft.com/apps/effectcraft", "github.com/storytold/effectcraft"]
         check("Box Wipe title page", all(w in title for w in want), f"read {title!r}; missing {[w for w in want if w not in title]}")
         end = read(BOX_WIPE / "previews" / "demo.mp4", -1.5, tmp)
@@ -70,13 +70,13 @@ def main():
             col = read(video, -1.5, tmp, COLUMN)
             check(f"{name}: See Pixie on YouTube under Pixie", all(w in col for w in UNDER_PIXIE), f"read {col!r}")
         title = read(ROOT / "demo" / "showreel.mp4", 1.5, tmp)
-        check("showreel title page", "Pixie" in title and "Craft Templates" in title and "free motion templates" in title and "(tested)" in title, f"read {title!r}")
+        check("showreel title page", "Pixie" in title and "Craft Templates" in title and "free motion templates" in title and "EffectCraft 0." not in title and "(tested)" not in title, f"read {title!r}")
         end = read(ROOT / "demo" / "showreel.mp4", -1.5, tmp)
         check("showreel end page", all(w in end for w in END + ["Natural Earth"]), f"missing {[w for w in END if w not in end]}")
         for name, video, head in (("trip demo", ROOT / "demo" / "australia_trip" / "demo.mp4", "Australia Trip"),
                                   ("trip video kit preview", ROOT / "project_templates" / "trip_video" / "preview.mp4", "Trip Video")):
             title = read(video, 1.5, tmp)
-            want = [head, "(tested)", "getartcraft.com/apps/effectcraft", "github.com/storytold/effectcraft"]
+            want = [head, "getartcraft.com/apps/effectcraft", "github.com/storytold/effectcraft"]
             check(f"{name} title page", all(w in title for w in want), f"read {title!r}; missing {[w for w in want if w not in title]}")
             end = read(video, -1.5, tmp)
             check(f"{name} ends on the same end page", all(w in end for w in END), f"missing {[w for w in END if w not in end]}")
