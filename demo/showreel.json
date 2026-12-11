@@ -199,13 +199,6 @@
       "label": "Basic Lower Third"
     },
     {
-      "card": "effectcraft/maps/locator",
-      "values": {
-        "file": "{work}/loc/locator04_16x9.values.json",
-        "set": {
-          "Corner Inset": false
-        }
-      },
       "seconds": 5,
       "overlays": [
         {
@@ -221,7 +214,8 @@
       ],
       "caption": "See-through bar · League Gothic and Caveat Brush",
       "caption_at": "top",
-      "label": "Basic Lower Third"
+      "label": "Basic Lower Third",
+      "footage": "sydney_cove"
     },
     {
       "footage": "point_ritchie",
@@ -285,6 +279,347 @@
       "label": "Box Wipe Lower Third"
     },
     {
+      "footage": "IMG_4639",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/bold_block",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Bold Block Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4722",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/bold_block",
+          "values": "{root}/effectcraft/lower_thirds/bold_block/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Bold Block Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4762",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/bold_block",
+          "values": {
+            "Accent": "#ff5a36",
+            "Block Colour": "#ffffff",
+            "Name Colour": "#141518",
+            "Tag Text Colour": "#ffffff"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "White block, orange tag",
+      "caption_at": "top",
+      "label": "Bold Block Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4825",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/clean_bar",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Clean Bar Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4667",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/clean_bar",
+          "values": "{root}/effectcraft/lower_thirds/clean_bar/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Clean Bar Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4752",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/clean_bar",
+          "values": {
+            "Accent": "#2f7cf6",
+            "Card Colour": "#101317",
+            "Name Colour": "#ffffff",
+            "Role Colour": "#aab2c0"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Dark card, blue tab",
+      "caption_at": "top",
+      "label": "Clean Bar Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4795",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Dark Card Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4659",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": "{root}/effectcraft/lower_thirds/dark_card/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Dark Card Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4735",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/dark_card",
+          "values": {
+            "Accent": "#46e5b7",
+            "Card Colour": "#ffffff",
+            "Name Colour": "#0f1115",
+            "Role Colour": "#5a6170"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "White card, mint underline",
+      "caption_at": "top",
+      "label": "Dark Card Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4768",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Kicker Name Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4827",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": "{root}/effectcraft/lower_thirds/kicker_name/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Kicker Name Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4703",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/kicker_name",
+          "values": {
+            "Accent": "#ffd23f"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Yellow accent",
+      "caption_at": "top",
+      "label": "Kicker Name Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4757",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/mask_reveal",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Mask Reveal Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4820",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/mask_reveal",
+          "values": "{root}/effectcraft/lower_thirds/mask_reveal/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Mask Reveal Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4660",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/mask_reveal",
+          "values": {
+            "Accent": "#46e5b7"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Mint sweep",
+      "caption_at": "top",
+      "label": "Mask Reveal Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4738",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/side_rule",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Side Rule Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4791",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/side_rule",
+          "values": "{root}/effectcraft/lower_thirds/side_rule/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Side Rule Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4639",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/side_rule",
+          "values": {
+            "Accent": "#ff5a36"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Orange bar",
+      "caption_at": "top",
+      "label": "Side Rule Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4722",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/soft_pill",
+          "values": {},
+          "at": 0
+        }
+      ],
+      "caption": "Name and role",
+      "caption_at": "top",
+      "label": "Soft Pill Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4762",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/soft_pill",
+          "values": "{root}/effectcraft/lower_thirds/soft_pill/effectcraft-0.25.1/examples/long.values.json",
+          "at": 0
+        }
+      ],
+      "caption": "Fits a long name, shrinks past Max Width",
+      "caption_at": "top",
+      "label": "Soft Pill Lower Third",
+      "folder": "scotland"
+    },
+    {
+      "footage": "IMG_4825",
+      "seconds": 5,
+      "overlays": [
+        {
+          "template": "effectcraft/lower_thirds/soft_pill",
+          "values": {
+            "Accent": "#46e5b7",
+            "Pill Colour": "#16181d",
+            "Name Colour": "#ffffff",
+            "Role Colour": "#aeb6c2"
+          },
+          "at": 0
+        }
+      ],
+      "caption": "Dark pill, mint dot",
+      "caption_at": "top",
+      "label": "Soft Pill Lower Third",
+      "folder": "scotland"
+    },
+    {
       "footage": "sydney_cove",
       "seconds": 4,
       "caption": "4:3 photo in 16x9 · Blur 60 · Darken 30 (the defaults)",
@@ -321,7 +656,7 @@
       "label": "Fill the Frame"
     },
     {
-      "footage": "sydney_cove",
+      "footage": "IMG_4667",
       "seconds": 5,
       "overlays": [
         {
@@ -404,10 +739,11 @@
         }
       ],
       "caption": "Six glints · Start and Size set for each",
-      "label": "Glint"
+      "label": "Glint",
+      "folder": "scotland"
     },
     {
-      "footage": "uluru",
+      "footage": "IMG_4752",
       "seconds": 5,
       "overlays": [
         {
@@ -433,7 +769,7 @@
               307
             ],
             "Start": 1.0,
-            "Size": 107,
+            "Size": 100,
             "Duration": 5,
             "Colour": "#ffc27a",
             "Glow": 90
@@ -472,10 +808,11 @@
         }
       ],
       "caption": "Colour and Glow 90",
-      "label": "Glint"
+      "label": "Glint",
+      "folder": "scotland"
     },
     {
-      "footage": "port_campbell",
+      "footage": "IMG_4795",
       "seconds": 5,
       "overlays": [
         {
@@ -564,7 +901,8 @@
         }
       ],
       "caption": "Glow 45 · Size 40 to 55",
-      "label": "Glint"
+      "label": "Glint",
+      "folder": "scotland"
     },
     {
       "footage": "hildas_lookout",
@@ -657,7 +995,7 @@
       "label": "Glint Set"
     },
     {
-      "footage": "tjoritja",
+      "footage": "IMG_4659",
       "seconds": 4.5,
       "overlays": [
         {
@@ -672,10 +1010,11 @@
       ],
       "caption": "Corner: Bottom Right · Fade In and Out",
       "caption_at": "top",
-      "label": "Corner Logo"
+      "label": "Corner Logo",
+      "folder": "scotland"
     },
     {
-      "footage": "hildas_lookout",
+      "footage": "IMG_4735",
       "seconds": 4.5,
       "overlays": [
         {
@@ -698,10 +1037,11 @@
         }
       ],
       "caption": "Corner: Top Left and Top Right · Fade: Steady",
-      "label": "Corner Logo"
+      "label": "Corner Logo",
+      "folder": "scotland"
     },
     {
-      "footage": "point_ritchie",
+      "footage": "IMG_4768",
       "seconds": 4.5,
       "overlays": [
         {
@@ -719,10 +1059,11 @@
       ],
       "caption": "Corner: Bottom Left · Size 100 · Opacity 70 · Fade In",
       "caption_at": "top",
-      "label": "Corner Logo"
+      "label": "Corner Logo",
+      "folder": "scotland"
     },
     {
-      "footage": "uluru",
+      "footage": "IMG_4827",
       "seconds": 4.5,
       "overlays": [
         {
@@ -737,7 +1078,8 @@
       ],
       "caption": "Fade: Fade Out",
       "caption_at": "top",
-      "label": "Corner Logo"
+      "label": "Corner Logo",
+      "folder": "scotland"
     },
     {
       "footage": "hildas_lookout",
@@ -746,7 +1088,7 @@
         {
           "template": "effectcraft/titles/title",
           "values": {
-            "file": "{root}/effectcraft/titles/title/effectcraft-0.13/examples/australia.values.json",
+            "file": "{root}/effectcraft/titles/title/effectcraft-0.25.1/examples/australia.values.json",
             "Duration": 5
           },
           "at": 0
@@ -957,7 +1299,11 @@
           "values": {
             "file": "{root}/effectcraft/titles/credits/effectcraft-0.13/examples/australia.values.json",
             "set": {
-              "Duration": 5.5
+              "Duration": 5.5,
+              "Position": [
+                960,
+                610
+              ]
             },
             "Duration": 5.5
           },
@@ -976,7 +1322,7 @@
           "values": {
             "Title": "Opera House at the end of a long summer day",
             "Line 1": "Photos by Gregory Kirkendall",
-            "Line 2": "Music: Relaxing Flute Tune, Sound Effects Factory",
+            "Line 2": "Music: Emotional Sad Flute, Pixabay",
             "Duration": 5.5,
             "Line 3": "",
             "Line 4": "",
@@ -1021,7 +1367,7 @@
       "label": "Credits"
     },
     {
-      "footage": "sydney_cove",
+      "footage": "IMG_4703",
       "seconds": 5.5,
       "overlays": [
         {
@@ -1038,7 +1384,8 @@
         }
       ],
       "caption": "Blink on",
-      "label": "Sign-off"
+      "label": "Sign-off",
+      "folder": "scotland"
     },
     {
       "footage": "hildas_lookout",
@@ -1062,7 +1409,7 @@
       "label": "Sign-off"
     },
     {
-      "footage": "uluru",
+      "footage": "IMG_4757",
       "seconds": 5.5,
       "overlays": [
         {
@@ -1082,7 +1429,8 @@
         }
       ],
       "caption": "Long line shrinks · Heart Size 100 · 100 beats a minute",
-      "label": "Sign-off"
+      "label": "Sign-off",
+      "folder": "scotland"
     }
   ]
 }

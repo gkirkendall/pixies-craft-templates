@@ -1,5 +1,5 @@
 ---
-version: 0.5.2
+version: 0.6.0
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -88,15 +88,31 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    `PLAN_creator_studio_helper.md`): "Make the showreel with all the templates, widescreen and vertical." Tomo starts the
    job, waits, shows the result, and the owner approves by saying yes (the transcript is kept). Each video is opened for
    the owner when it lands.
+   **4 DONE (2026-12-11):** Tomo made both in VVT job #1006 (`craft.template_video` 1.1.0, both sizes side by side, about
+   17 minutes). Its first answer was a refusal, caused by the template's own description ("not a template for
+   creators"), reworded in v0.6.117; the project "Showreel" was created. The owner kept them ("keep the showreels");
+   the studio then still wanted a set phrase, so Tomo asked for "yes" (fixed the same day: Tomo step 2c, a yes in any
+   words). Tomo's spend: $0.40. Transcript: `demo/showreel_tomo_transcript.md`.
 5. **Checks before the owner sees them:** both finished videos show all 20 templates (owner, 2026-12-11: "as long as
    the final videos show all the templates"): the chapter list of each has 20 lines, one per template, each checked
    against a frame at its time; `demo.py --check` on both, the title page without any version (OCR), the 9:16
    one with translucent bars over the top 8% and the bottom 15% on frames from the start, middle and end, and the
    chapter list (one per template, each at least 10 s) written for the YouTube description.
+   **5 DONE (2026-12-11):** 20 chapters each, every one matched against a frame 3 s in (the pill names the chapter's
+   template, in order); shortest chapter 12 s; `demo.py --check` passed in the job; the 16x9 title page read by OCR
+   ("Pixie's Craft Templates / 20 free motion templates / Showreel", no version); the 9x16 with red bars over the top 8%
+   and bottom 15% on 8 frames from start to end: nothing in them; no photo or map in two shots in a row.
 6. **Commit** the two videos, posters, specs and chapter lists to this repo (tag the next `v0.6.x`); the web page shows
    the new showreel. Uploading to YouTube is the owner's: replace or add, the owner's choice. A title for the new upload
    is proposed: "20 Free Motion Templates for EffectCraft (Showreel) | Pixie's Craft Templates" and "(Showreel,
    Vertical)".
+   **6 (2026-12-11):** the videos go to YouTube, not into the repo (owner: "no 720p reel", "They are going to youtube",
+   then yes to keeping them out of git): `craft-templates-footage/showreel/` holds `showreel.mp4` (1920x1080, 4:54,
+   77 MB) and `showreel_9x16.mp4` (1080x1920, 4:56, 56 MB) with posters, chapter lists and PROVENANCE.md. The repo gets
+   the specs, `showreel_chapters.txt`, `showreel_9x16_chapters.txt` and Tomo's transcript. Until the uploads, the page
+   still plays October's 720p showreels; when the owner gives the two YouTube links, the page links to them instead
+   (and the old videos leave `demo/`). `test_pages` 14 of 14 with the new reels.
+   Next is the owner's: the YouTube uploads.
 
 ## Cost
 
@@ -110,6 +126,8 @@ Tomo's key (the daily stop is $3).
 - The YouTube uploads themselves.
 
 ## Changelog
+
+- 0.6.0 (2026-12-11): steps 4-6 done: both showreels made by Tomo, checked, kept by the owner, kept out of git for YouTube.
 
 - 0.5.2 (2026-12-11): step 3b, map cards in the repeat check; Basic's Sydney Cove shot on the photo.
 
