@@ -1331,5 +1331,48 @@ faster, the name comes later). The Title template's style sheet, stale since its
 
 EffectCraft 0.26.0 check (owner, 2026-12-11: "Check v0.26 now, before any more build take place"): all 20 templates pass with
 the official 0.26.0 release (`verify.py --all --effectcraft-cli`, macOS universal build, Developer ID team DJ6XS33FX8), with
-no changes, the same check counts as on their own versions. Templates stay authored on 0.25.1 (the studio's pin); moving
-the studio to 0.26.0 is a separate plan. Demo reels are not made for new templates until the owner asks for them.
+no changes, the same check counts as on their own versions. Templates stay authored on 0.25.1 (the studio's pin) until
+the studio moves to 0.26.0, noted in `vatrium/PLAN.md` (owner, 2026-12-11: "Make a note to pin to v26").
+
+**CAP1 design (written 2026-12-11, owner: "Please proceed with word-by-word captions").**
+
+*Where the words come from (fact-checked):* the plan above says "as VVT's voice step gives them", but VVT has no step that
+makes word times (its code and content were searched; no whisper is installed). So the template reads its own plain format and
+anything can feed it: the **Words** control holds one word per line, its start time in seconds first: `0.40 Welcome`. A line
+may end with an emoji for Emoji Pop (`1.80 pizza 🍕`); a word in `*stars*` is an emphasis word (Editorial, Gradient). A
+converter from word-level SRT/VTT or a speech-to-text step is a later, separate item.
+
+*How it is drawn (checked in the EffectCraft source, present in 0.25.1):*
+- One text layer, **Line**: its Source Text expression reads Words, groups the words into lines (at most **Words Per Line**,
+  and a new line after a pause over 0.7 s or after `. ! ?`) and shows the line holding the current time. A word is "on" from its
+  start to the next word's start; the last word of a line holds 0.6 s. Nothing shows before the first word or after the last.
+- The word being spoken is styled with a text animator whose **Expression Selector** (Based On: Words, `textIndex`) picks it:
+  fill colour, scale, position, opacity per style.
+- A box behind the word (Pill, Highlight) is a shape layer placed by measuring: two hidden text layers hold "the line up to and
+  including the word" and "the word", and `sourceRectAtTime` gives the word's left edge and width.
+- Gradient uses a track matte (as Mask Reveal): a gradient layer shown through a copy of Line whose unspoken words have opacity 0.
+
+*The six styles (Style dropdown):*
+
+| Style | Reference | Look |
+|---|---|---|
+| Pill | `caption-pill-karaoke` | White words; a rounded Accent pill slides from word to word behind the spoken one |
+| Highlight | `caption-highlight` | White words; a square marker-yellow box behind the spoken word, which turns dark |
+| Slam | `caption-kinetic-slam` | One word at a time, large and capital, slamming in from 150 % scale with a slight tilt |
+| Emoji Pop | `caption-emoji-pop` | Line as Pill without the pill, spoken word in Accent; a word's emoji pops up above the line |
+| Editorial | `caption-editorial-emphasis` | Serif; words fade up from 35 % as spoken; `*emphasis*` words in Accent |
+| Gradient | `caption-gradient-fill` | Bold words; spoken words fill with a two-colour gradient (Accent to Accent 2), the rest white |
+
+*Controls:* Words, Style, Words Per Line (16x9: 4; 9x16: 3), Font (FONT1), Size, Text Colour, Accent, Accent 2, Position,
+Shadow, Duration (seconds). Both sizes from one `build.py`. 16x9: centred at about 80 % of the height. 9x16: centred at
+about 67 % of the height, at most 62 % of the width, so the line stays clear of the Shorts buttons (right 17 %) and the
+channel row (bottom 20 %).
+
+*Checked first (step 0), each with a fix if it fails:* (1) `sourceRectAtTime` on a hidden text layer follows its Source
+Text expression (fix: measure with a 1 %-opacity layer); (2) EffectCraft draws colour emoji (fix: Twemoji PNGs, CC-BY 4.0,
+credited, as image layers); (3) the Expression Selector reads `textIndex` per word.
+
+*Tests (`tests/run.py`):* per style, nothing before the first word or after the last; at the middle of chosen words, the line
+read back by tesseract and the spoken word's box (tesseract's word box) holding the style's colour; Slam shows exactly the
+expected word; no line longer than Words Per Line; the 9x16 line inside its safe area; `font_checks`; Duration. Previews:
+`styles.jpg` (the six styles at 16x9, one 9x16) and a short 16x9 and 9x16 clip for the owner. No demo reel (owner, 2026-12-11). Demo reels are not made for new templates until the owner asks for them.
