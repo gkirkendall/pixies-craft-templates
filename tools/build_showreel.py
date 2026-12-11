@@ -32,6 +32,20 @@ ORDER = [("locator", "maps/locator"), ("route_leg", "maps/route_leg"), ("basic",
          ("animated_title", "titles/animated_title"), ("typewriter", "titles/typewriter"), ("credits", "titles/credits"),
          ("sign_off", "titles/sign_off")]
 # The 9x16 showreel opens on the lower thirds (owner, 2026-10-24): the Locator and Route Leg insets would cover its heading
+# More photos, so the showreel isn't repetitive (PLAN_showreel_20.md step 2b; owner, 2026-12-11: "To keep it from
+# getting too repetitive"): the owner's Scotland photos (five with people removed) replace the Australia photos in shots
+# whose text names no place: the seven new lower thirds (a made-up name and role), Glint, Corner Logo and two sign-offs.
+# Shots whose text names a place (Uluru, the Northern Territory, Point Ritchie), the maps and Fill the Frame (its photos
+# show the shapes it fills) keep their photos. (template key, shot number) -> photo in footage/scotland. Each
+# template's own reel keeps its photos; this list is only the showreel's.
+SCOTLAND = ["IMG_4639", "IMG_4659", "IMG_4660", "IMG_4667", "IMG_4703", "IMG_4722", "IMG_4735", "IMG_4738", "IMG_4752",
+            "IMG_4757", "IMG_4762", "IMG_4768", "IMG_4791", "IMG_4795", "IMG_4820", "IMG_4825", "IMG_4827"]   # the 17 landscape ones
+_SWAP_SHOTS = [(k, i) for k in ("bold_block", "clean_bar", "dark_card", "kicker_name", "mask_reveal", "side_rule", "soft_pill")
+               for i in range(3)] + [("glint", i) for i in range(3)] + [("corner_logo", i) for i in range(4)] + \
+              [("sign_off", 0), ("sign_off", 2)]
+# Every fifth photo (5 and 17 share no factor, so all 17 are used): neighbours in SCOTLAND are often the same place,
+# taken minutes apart, and would look alike in shots next to each other.
+SWAP = {shot: SCOTLAND[n * 5 % len(SCOTLAND)] for n, shot in enumerate(_SWAP_SHOTS)}
 LOWER_THIRDS = [o for o in ORDER if o[1].startswith("lower_thirds/")]
 ORDER_9X16 = LOWER_THIRDS + [o for o in ORDER if o not in LOWER_THIRDS]
 SHOWREEL_HEADING = "Showreel"   # the 9x16 reel's heading second line (demo.py "heading": shown from the first frame)
@@ -127,6 +141,8 @@ def shots(key, folder, size, opening=False):
         if seg.get("caption"):
             seg["caption"] = seg["caption"].removesuffix(" · 9x16")
         seg["label"] = name
+        if (key, i) in SWAP and "footage" in seg and "folder" not in seg:
+            seg["footage"], seg["folder"] = SWAP[(key, i)], "scotland"
         if size == "9x16":
             watch_page(seg)
         out.append(seg)
@@ -162,6 +178,21 @@ def build(size, only):
     return spec, [(names[k], starts[k]) for k, _ in chosen], total
 
 
+def check_repeats(segments):
+    """Each photo's count, most first; exits on one photo in two shots in a row (step 2b)."""
+    photo = lambda seg: f"{seg.get('folder', 'australia')}/{seg['footage']}" if "footage" in seg else None
+    counts = {}
+    for seg in segments:
+        if photo(seg):
+            counts[photo(seg)] = counts.get(photo(seg), 0) + 1
+    for p, n in sorted(counts.items(), key=lambda x: (-x[1], x[0])):
+        print(f"  {n:2d}  {p}")
+    twice = [(i, photo(a)) for i, (a, b) in enumerate(zip(segments, segments[1:])) if photo(a) and photo(a) == photo(b)]
+    if twice:
+        sys.exit("the same photo in two shots in a row: " + ", ".join(f"shots {i}-{i + 1} ({p})" for i, p in twice))
+    print("no photo in two shots in a row")
+
+
 def chapters(starts):
     """One line per template: M:SS and its name. The first is 0:00 (the title page, if any, belongs to it); the others are the first
     whole second with the template's first shot fully on screen."""
@@ -176,6 +207,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--size", required=True, choices=["16x9", "9x16"])
     ap.add_argument("--only", nargs="+", metavar="KEY", help="a test reel of these templates only (folder keys, e.g. locator)")
+    ap.add_argument("--check-repeats", action="store_true", help="print each photo's count; fail on one photo in two shots in a row")
     ap.add_argument("--out", type=pathlib.Path, help="default: demo/showreel.json (demo/showreel_9x16.json for 9x16)")
     a = ap.parse_args()
     unknown = set(a.only or []) - {k for k, _ in ORDER}
@@ -185,6 +217,8 @@ def main():
     out = a.out or ROOT / "demo" / ("showreel.json" if a.size == "16x9" else "showreel_9x16.json")
     out.write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
     print(f"{out}: {len(spec['segments'])} shots, about {int(total // 60)}:{int(total % 60):02d}")
+    if a.check_repeats:
+        check_repeats(spec["segments"])
     if not a.only:
         print("Chapters (check each against the video):")
         print("\n".join(chapters(starts)))

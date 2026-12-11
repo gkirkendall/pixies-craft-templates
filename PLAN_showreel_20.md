@@ -1,5 +1,5 @@
 ---
-version: 0.4.1
+version: 0.5.0
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -56,6 +56,15 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    than about 5 times and never in two shots in a row. Each template's own reel keeps its photos. The end page's
    photo credit stays "Photos and Pixie © Gregory Kirkendall" (the owner's own photos only). `--check-repeats` prints
    each photo's count and fails on two in a row.
+   **2b DONE (2026-12-11).** All five cleaned photos approved by the owner (IMG_4688, 4762, 4768, 4791, 4795; St Conan's
+   Kirk for 4762, 4768 and 4791, owner, the GPS agrees; work and verdicts in `craft-templates-footage/scotland/_cleanup/
+   PROVENANCE.md`). `SWAP` gives the 17 landscape Scotland photos, every fifth in turn so photos of one place are not
+   neighbours, to the 30 shots whose text names no place: the seven new lower thirds, Glint, Corner Logo and two
+   sign-offs. Shots whose text names a place (Uluru, the Northern Territory, Point Ritchie, the credits), the maps and
+   Fill the Frame keep their Australia photos, so no label sits on the wrong country. `--check-repeats` on both sizes:
+   Uluru 7 (all but one labelled "Uluru" or in a title about it), Tjoritja 6, Hilda's Lookout 5, Sydney Cove 4, each
+   Scotland photo 1 or 2; no photo in two shots in a row. A two-template test reel in both sizes looked right (fit with
+   blurred sides; lower thirds clear of the phone's controls).
 3. **A VVT template for template videos** (in `vibevidturbo`, its own plan file `PLAN_template_videos.md`, written with
    this one's approval): module `craft` with one task, `reel`, a program executor that runs `build_showreel.py` (or a
    template's own demo spec) and `demo.py` with the studio's EffectCraft CLI 0.26.0, footage and music from fixed
@@ -86,6 +95,8 @@ Tomo's key (the daily stop is $3).
 - The YouTube uploads themselves.
 
 ## Changelog
+
+- 0.5.0 (2026-12-11): step 2b done: the Scotland photos swapped into shots whose text names no place.
 
 - 0.4.1 (2026-12-11): cleaned copies keep the metadata; the JPGs lack only the time zone.
 - 0.4.0 (2026-12-11): step 2b names the Scotland photos and the people removal (waiting for the owner's yes).
