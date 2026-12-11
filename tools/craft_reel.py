@@ -22,7 +22,7 @@ MAX_SECONDS = 600   # the --check limit for a full showreel (about 5 minutes tod
 def commands(a, out, python=sys.executable):
     """The three runs, in order: the spec, the video, the check."""
     spec, video = out / "spec.json", out / "reel.mp4"
-    build = [python, str(TOOLS / "build_showreel.py"), "--size", a.size, "--out", str(spec)]
+    build = [python, str(TOOLS / "build_showreel.py"), "--size", a.size, "--check-repeats", "--out", str(spec)]
     if a.only:
         build += ["--only", *a.only]
     make = [python, str(TOOLS / "demo.py"), str(spec), "--footage", str(a.footage), "--music", str(a.music),

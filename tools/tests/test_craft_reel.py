@@ -36,7 +36,7 @@ def main():
         a = argparse.Namespace(size="9x16", only=None, footage=tmp / "f", music=tmp / "m", effectcraft_cli="ec")
         build, make, check_cmd = craft_reel.commands(a, tmp / "out", python="py")
         check("build: the size and the spec in --out", build[1:] == [str(ROOT / "tools" / "build_showreel.py"), "--size", "9x16",
-                                                                 "--out", str(tmp / "out" / "spec.json")], build)
+                                                                 "--check-repeats", "--out", str(tmp / "out" / "spec.json")], build)
         check("make: full size into reel.mp4 with the footage, music and CLI",
               make[2] == str(tmp / "out" / "spec.json") and "--full-size" in make and make[-1] == str(tmp / "out" / "reel.mp4")
               and make[make.index("--footage") + 1] == str(tmp / "f") and make[make.index("--music") + 1] == str(tmp / "m")
@@ -51,11 +51,22 @@ def main():
         out = "x: 63 shots, about 4:54\nChapters (check each against the video):\n0:00 Locator\n0:14 Route Leg\n"
         check("chapters parsed", craft_reel.chapter_lines(out) == ["0:00 Locator", "0:14 Route Leg"], craft_reel.chapter_lines(out))
         check("no chapters without the heading", craft_reel.chapter_lines("x: 3 shots") == [])
+        card = {"card": "effectcraft/maps/locator", "values": {"file": "{work}/loc/locator04_9x16.values.json"}}
+        same = [card, {"card": "effectcraft/maps/locator", "values": "{work}/b/locator04_9x16.values.json"}]
+        try:
+            build_showreel.check_repeats(same)
+            caught = False
+        except SystemExit as e:
+            caught = "two shots in a row" in str(e)
+        check("the repeat check catches one map card in two shots in a row (step 3b)", caught)
         check("all 20 templates are in the order", len(craft_reel.templates_in_order()) == 20 == len(build_showreel.ORDER))
 
         # The real spec of the full showreel names one chapter per template (no render: build_showreel.py only).
         r = subprocess.run([sys.executable, ROOT / "tools" / "build_showreel.py", "--size", "16x9", "--out", tmp / "s.json"],
                            capture_output=True, text=True)
+        segs = __import__("json").loads((tmp / "s.json").read_text())["segments"]
+        cards = [build_showreel.background(g) for g in segs if "card" in g]
+        check("the Sydney Cove map appears once (step 3b)", cards.count("locator card locator04.values.json") == 1, cards)
         check("the full 16x9 showreel has 20 chapters", r.returncode == 0 and len(craft_reel.chapter_lines(r.stdout)) == 20, r.stdout[-400:])
 
         (tmp / "f").mkdir()

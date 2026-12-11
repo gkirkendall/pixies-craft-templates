@@ -46,6 +46,11 @@ _SWAP_SHOTS = [(k, i) for k in ("bold_block", "clean_bar", "dark_card", "kicker_
 # Every fifth photo (5 and 17 share no factor, so all 17 are used): neighbours in SCOTLAND are often the same place,
 # taken minutes apart, and would look alike in shots next to each other.
 SWAP = {shot: SCOTLAND[n * 5 % len(SCOTLAND)] for n, shot in enumerate(_SWAP_SHOTS)}
+# Shots whose template reel shows a map card behind them, given a photo of the same place in the showreel (step 3b; owner,
+# 2026-12-11: "sydney cove map is shown twice in a row"): Basic's "See-through bar" shot, labelled Sydney Cove, sits on the
+# Locator's Sydney Cove map, which the Locator's own "Full frame" shot shows too. (template key, shot number) -> photo in
+# footage/australia.
+CARD_TO_PHOTO = {("basic", 2): "sydney_cove"}
 LOWER_THIRDS = [o for o in ORDER if o[1].startswith("lower_thirds/")]
 ORDER_9X16 = LOWER_THIRDS + [o for o in ORDER if o not in LOWER_THIRDS]
 SHOWREEL_HEADING = "Showreel"   # the 9x16 reel's heading second line (demo.py "heading": shown from the first frame)
@@ -141,6 +146,11 @@ def shots(key, folder, size, opening=False):
         if seg.get("caption"):
             seg["caption"] = seg["caption"].removesuffix(" · 9x16")
         seg["label"] = name
+        if (key, i) in CARD_TO_PHOTO:
+            if "card" not in seg:
+                sys.exit(f"{key}: shot {i} has no map card to replace (CARD_TO_PHOTO is out of date)")
+            del seg["card"], seg["values"]
+            seg["footage"] = CARD_TO_PHOTO[(key, i)]
         if (key, i) in SWAP and "footage" in seg and "folder" not in seg:
             seg["footage"], seg["folder"] = SWAP[(key, i)], "scotland"
         if size == "9x16":
@@ -178,9 +188,20 @@ def build(size, only):
     return spec, [(names[k], starts[k]) for k, _ in chosen], total
 
 
+def background(seg):
+    """What a shot shows behind its overlays: a photo (folder/name) or a map card (its values file, the size suffix dropped)."""
+    if "footage" in seg:
+        return f"{seg.get('folder', 'australia')}/{seg['footage']}"
+    if "card" in seg:
+        v = seg.get("values")
+        f = v.get("file") if isinstance(v, dict) else v
+        return f"{seg['card'].split('/')[-1]} card {pathlib.Path(str(f)).name.replace('_9x16', '').replace('_16x9', '')}"
+    return None
+
+
 def check_repeats(segments):
-    """Each photo's count, most first; exits on one photo in two shots in a row (step 2b)."""
-    photo = lambda seg: f"{seg.get('folder', 'australia')}/{seg['footage']}" if "footage" in seg else None
+    """Each background's count, most first; exits on one photo or map card in two shots in a row (steps 2b and 3b)."""
+    photo = background
     counts = {}
     for seg in segments:
         if photo(seg):
@@ -189,8 +210,8 @@ def check_repeats(segments):
         print(f"  {n:2d}  {p}")
     twice = [(i, photo(a)) for i, (a, b) in enumerate(zip(segments, segments[1:])) if photo(a) and photo(a) == photo(b)]
     if twice:
-        sys.exit("the same photo in two shots in a row: " + ", ".join(f"shots {i}-{i + 1} ({p})" for i, p in twice))
-    print("no photo in two shots in a row")
+        sys.exit("the same background in two shots in a row: " + ", ".join(f"shots {i}-{i + 1} ({p})" for i, p in twice))
+    print("no photo or map in two shots in a row")
 
 
 def chapters(starts):

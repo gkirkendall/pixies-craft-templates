@@ -1,5 +1,5 @@
 ---
-version: 0.5.1
+version: 0.5.2
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -76,6 +76,14 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    `--program`, studio-rs `--vvt-worker-folder`, the studio repinned (`v0.1.8`). The videos come out at full size
    (1920x1080, 1080x1920; the October ones are 720p). A two-template 9x16 test reel made with the studio's runtime
    passed `--check` and was opened for the owner.
+   **3b (owner, 2026-12-11: "sydney cove map is shown twice in a row", in the test reel; approved "1 yes 2 yes"):**
+   (1) `--check-repeats` compares every shot's background, map cards as well as photos, and fails on the same one in
+   two shots in a row; `craft_reel.py` runs it on every reel, test reels included. (2) Basic Lower Third's
+   "See-through bar" shot (its label "Sydney Cove") gets the Sydney Cove photo instead of the Locator's Sydney Cove
+   map card, so that map appears once in each showreel (Sydney Cove photo 4 shots to 5). The test reel is made again
+   and opened. **3b DONE (2026-12-11):** `CARD_TO_PHOTO` and `background()` in `build_showreel.py`; both full reels: Sydney
+   Cove map once, the Sydney Cove photo 5 times, "no photo or map in two shots in a row"; `test_craft_reel.py` 12 of 12
+   (a repeated map card fails); the test reel remade (Opera House photo under the Sydney Cove lower third) and opened.
 4. **Tomo makes the two showreels**, asked through Tomo's route (until Tomo's ears and voice are built, step 3 of
    `PLAN_creator_studio_helper.md`): "Make the showreel with all the templates, widescreen and vertical." Tomo starts the
    job, waits, shows the result, and the owner approves by saying yes (the transcript is kept). Each video is opened for
@@ -102,6 +110,8 @@ Tomo's key (the daily stop is $3).
 - The YouTube uploads themselves.
 
 ## Changelog
+
+- 0.5.2 (2026-12-11): step 3b, map cards in the repeat check; Basic's Sydney Cove shot on the photo.
 
 - 0.5.1 (2026-12-11): step 5 checks that both videos show all 20 templates.
 
