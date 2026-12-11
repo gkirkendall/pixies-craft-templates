@@ -1,5 +1,5 @@
 ---
-version: 0.3.0
+version: 0.4.0
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -38,9 +38,18 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    title page's count is computed ("20 free motion templates"). Each template keeps its own reel's shots.
 2b. **More photos, so the showreel isn't repetitive** (owner, 2026-12-11: "To keep it from getting too repetitive";
    added after approval, waiting for the owner's yes). Today 63 shots share the seven Australia photos: Uluru 17 times,
-   Tjoritja 14, Sydney Cove 13. The owner adds about 10 to 15 of their own photos to `~/projects/craft-templates-footage/`
-   (a new folder `showreel/`), people for the lower thirds and places for the rest, portrait ones for the vertical
-   version. `build_showreel.py` gets a list `SWAP`: (template, shot number) to a photo, so no photo appears more
+   Tjoritja 14, Sydney Cove 13. **The photos (owner, 2026-12-11):** 20 of the owner's Scotland photos in
+   `~/projects/craft-templates-footage/scotland/` (castles, churches, standing stones, a rainbow, landscapes, two church
+   interiors; 17 landscape, 3 portrait), each with its Live Photo original in a `Photos (n)` folder (not used). The
+   showreel uses the JPGs.
+   **People removed from the five the owner marked** (`*_remove_people.jpg`: IMG_4688, 4762, 4768, 4791, 4795), by the
+   playbook's rule for removals (failure log 2026-10-04): only a crop around each person goes through Qwen Edit 2511
+   (local, free, one reference), then it is pasted back with a soft edge, so the rest of the photo is untouched. The
+   prompt describes what is there ("the gravel path continues empty to the church door"), never what to leave out.
+   **IMG_4688 first, as the test,** opened for the owner at full size and as a before/after; the other four only after the
+   owner's yes, one at a time, each opened. About 5 to 10 minutes each. The cleaned copy is written next to the marked
+   one without the suffix (`IMG_4688.jpg`); the marked original is kept. The owner checks each for leftover people,
+   shadows and repeated textures; a rejected one is left out of the showreel rather than patched again and again. `build_showreel.py` gets a list `SWAP`: (template, shot number) to a photo, so no photo appears more
    than about 5 times and never in two shots in a row. Each template's own reel keeps its photos. The end page's
    photo credit stays "Photos and Pixie © Gregory Kirkendall" (the owner's own photos only). `--check-repeats` prints
    each photo's count and fails on two in a row.
@@ -75,6 +84,7 @@ Tomo's key (the daily stop is $3).
 
 ## Changelog
 
+- 0.4.0 (2026-12-11): step 2b names the Scotland photos and the people removal (waiting for the owner's yes).
 - 0.3.0 (2026-12-11): step 2b, more photos (waiting for the owner's yes).
 - 0.2.0 (2026-12-11): approved by the owner.
 - 0.1.0 (2026-12-11): first draft.
