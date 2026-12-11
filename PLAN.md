@@ -1327,5 +1327,9 @@ Graphics) and `tools/lttest.py` (the shared checks; each `tests/run.py` names on
 style sheets and demo reels (16x9 and 9x16) made. Found on the way: tesseract reads a lower third reliably only one text at a time,
 with the card's edge cut away (light-only and dark-only lettering); Mask Reveal's matte showed a sliver of the name at 0 s and on
 the last frame (fixed: it starts and ends closed); Bold Block's name showed past the block while it opened (fixed: the block opens
-faster, the name comes later). The Title template's style sheet, stale since its 1.2.0, was remade. Not yet tested with
-EffectCraft 0.26.0 (the latest release, 2026-11-29): run `verify.py` with it once CAP1 is done.
+faster, the name comes later). The Title template's style sheet, stale since its 1.2.0, was remade.
+
+EffectCraft 0.26.0 check (owner, 2026-12-11: "Check v0.26 now, before any more build take place"): all 20 templates pass with
+the official 0.26.0 release (`verify.py --all --effectcraft-cli`, macOS universal build, Developer ID team DJ6XS33FX8), with
+no changes, the same check counts as on their own versions. Templates stay authored on 0.25.1 (the studio's pin); moving
+the studio to 0.26.0 is a separate plan. Demo reels are not made for new templates until the owner asks for them.
