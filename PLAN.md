@@ -1195,7 +1195,7 @@ choice. So the fix is SLIDER1 alone, next.
 
 ## ECPATCH2: colour emoji in EffectCraft, offered upstream. APPROVED 2026-12-11 (owner: "yes")
 
-**Why:** CAP1's Emoji Pop style needs colour emoji, and EffectCraft 0.25.1 draws them blank (step 0 probe, 2026-12-11: "pizza
+**Why:** Captions with emoji need colour emoji, and EffectCraft 0.25.1 draws them blank (step 0 probe, 2026-12-11: "pizza
 🍕 time" rendered with a gap). The cause, from the source (`crates/text/src/fonts.rs`, `fallback_for`): a character the
 chosen font lacks falls back to an installed face that covers it, on the Mac the emoji font, whose emoji are stored as
 pictures (sbix) or colour layers (COLR), not outlines; the renderer draws outlines only. After Effects draws colour fonts,
@@ -1213,8 +1213,8 @@ flaw that needs fixing, rather than a workaround?"). No issue is open for it (se
 4. **The owner reads the diff and the PR text**; the PR opens from the owner's account only after that. A local build for
    the owner to try.
 
-**Until a release has it:** CAP1 ships its five other styles; Emoji Pop is added when an official EffectCraft release draws
-colour emoji and the studio's pin (see the 0.26.0 note above) moves to it. No picture-set workaround.
+**Until a release has it:** no picture-set workaround; templates use colour emoji only once an official EffectCraft
+release draws them and the studio's pin moves to it.
 
 ## GEOCODE: map stops from photo locations (GEOCODE.md). APPROVED 2026-10-22 ("GEOCODE.md approved"); built 2026-10-22
 
@@ -1307,7 +1307,7 @@ Discord), so the templates, the web page and the releases stay public.
 
 *Stop:* no `SKILL.md` in any commit of the public repo; the skill in the private repo; the web page and releases still work.
 
-## LT3 and CAP1: seven lower thirds and word-by-word captions. APPROVED 2026-12-11 ("approved")
+## LT3 and CAP1: seven lower thirds and word-by-word captions (CAP1 moved out, see below). APPROVED 2026-12-11 ("approved")
 
 **Why:** the Vatrium Creator Studio's template catalog (`vatrium/TEMPLATE_CATALOG.md` 1.1.0). The owner looked at a visual tour
 of HeyGen Hyperframes examples (Apache-2.0) on 2026-12-11 and picked "all the word by word captions" and "Lower Thirds - all
@@ -1333,14 +1333,10 @@ from one `build.py`, placed bottom left inside the phone-safe area on 9x16; ProR
 League Gothic). Each gets `tests/run.py` (empty at start and end, timing, the card or rule holds the text, text read back with
 tesseract, `font_checks`), a README, an example values file, a style-sheet cell and a demo, as every template here.
 
-**CAP1, word-by-word captions** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`): one template with a **Style**
-dropdown of six: Pill (`caption-pill-karaoke`), Highlight (`caption-highlight`), Slam (`caption-kinetic-slam`), Emoji Pop
-(`caption-emoji-pop`), Editorial (`caption-editorial-emphasis`), Gradient (`caption-gradient-fill`). The words and their times
-come in one text control (one word per line with its start time in seconds, as VVT's voice step gives them); the template
-splits them into short lines and highlights the word being spoken. Its exact design is written here after LT3, before it is
-built; a style that EffectCraft cannot draw is reported with a proposed fix, not dropped silently.
+**CAP1, word-by-word captions:** built and approved on 2026-12-11, then moved out of this repository (owner,
+2026-12-11). Its notes moved with it.
 
-**Order:** `clean_bar` first, shown to the owner as a still and a clip; then the other six; then CAP1. Then `catalog.py`, the
+**Order:** `clean_bar` first, shown to the owner as a still and a clip; then the other six. Then `catalog.py`, the
 page, and a release (`release.py --publish`), and `CRAFT_COMMIT` in `vatrium-creator-studio/VERSIONS.lock`.
 
 **LT3 status (2026-12-11): done.** All seven built with EffectCraft 0.25.1; the owner approved Clean Bar ("yes, looks right") and
@@ -1356,58 +1352,3 @@ EffectCraft 0.26.0 check (owner, 2026-12-11: "Check v0.26 now, before any more b
 the official 0.26.0 release (`verify.py --all --effectcraft-cli`, macOS universal build, Developer ID team DJ6XS33FX8), with
 no changes, the same check counts as on their own versions. Templates stay authored on 0.25.1 (the studio's pin) until
 the studio moves to 0.26.0, noted in `vatrium/PLAN.md` (owner, 2026-12-11: "Make a note to pin to v26").
-
-**CAP1 design (written 2026-12-11, owner: "Please proceed with word-by-word captions").**
-
-*Where the words come from (fact-checked):* the plan above says "as VVT's voice step gives them", but VVT has no step that
-makes word times (its code and content were searched; no whisper is installed). So the template reads its own plain format and
-anything can feed it: the **Words** control holds one word per line, its start time in seconds first: `0.40 Welcome`. A line
-may end with an emoji for Emoji Pop (`1.80 pizza 🍕`); a word in `*stars*` is an emphasis word (Editorial, Gradient). A
-converter from word-level SRT/VTT or a speech-to-text step is a later, separate item.
-
-*How it is drawn (checked in the EffectCraft source, present in 0.25.1):*
-- One text layer, **Line**: its Source Text expression reads Words, groups the words into lines (at most **Words Per Line**,
-  and a new line after a pause over 0.7 s or after `. ! ?`) and shows the line holding the current time. A word is "on" from its
-  start to the next word's start; the last word of a line holds 0.6 s. Nothing shows before the first word or after the last.
-- The word being spoken is styled with a text animator whose **Expression Selector** (Based On: Words, `textIndex`) picks it:
-  fill colour, scale, position, opacity per style.
-- A box behind the word (Pill, Highlight) is a shape layer placed by measuring: two hidden text layers hold "the line up to and
-  including the word" and "the word", and `sourceRectAtTime` gives the word's left edge and width.
-- Gradient uses a track matte (as Mask Reveal): a gradient layer shown through a copy of Line whose unspoken words have opacity 0.
-
-*The six styles (Style dropdown):*
-
-| Style | Reference | Look |
-|---|---|---|
-| Pill | `caption-pill-karaoke` | White words; a rounded Accent pill slides from word to word behind the spoken one |
-| Highlight | `caption-highlight` | White words; a square marker-yellow box behind the spoken word, which turns dark |
-| Slam | `caption-kinetic-slam` | One word at a time, large and capital, slamming in from 150 % scale with a slight tilt |
-| Emoji Pop | `caption-emoji-pop` | Line as Pill without the pill, spoken word in Accent; a word's emoji pops up above the line |
-| Editorial | `caption-editorial-emphasis` | Serif; words fade up from 35 % as spoken; `*emphasis*` words in Accent |
-| Gradient | `caption-gradient-fill` | Bold words; spoken words fill with a two-colour gradient (Accent to Accent 2), the rest white |
-
-*Controls:* Words, Style, Words Per Line (16x9: 4; 9x16: 3), Font (FONT1), Size, Text Colour, Accent, Accent 2, Position,
-Shadow, Duration (seconds). Both sizes from one `build.py`. 16x9: centred at about 80 % of the height. 9x16: centred at
-about 67 % of the height, at most 62 % of the width, so the line stays clear of the Shorts buttons (right 17 %) and the
-channel row (bottom 20 %).
-
-*Checked first (step 0), each with a fix if it fails:* (1) `sourceRectAtTime` on a hidden text layer follows its Source
-Text expression (fix: measure with a 1 %-opacity layer); (2) EffectCraft draws colour emoji (fix: Twemoji PNGs, CC-BY 4.0,
-credited, as image layers); (3) the Expression Selector reads `textIndex` per word.
-*Step 0 results (2026-12-11):* (1) works: a hidden text layer measures its expression's text; (3) works: one word coloured by
-`textIndex`. (2) fails: colour emoji draw blank. Owner: fix it, not a workaround, so Emoji Pop waits for ECPATCH2 and CAP1
-ships Pill, Highlight, Slam, Editorial and Gradient first. Word times come from the VVT step in
-`vibevidturbo/PLAN_word_times.md` (approved 2026-12-11); until then the tests use hand-written times.
-
-**CAP1 status (2026-12-11): five styles built, approved by the owner ("approved", after the preview clips)** (`effectcraft/captions/word_captions/effectcraft-0.25.1/`, 1.0.0): Pill,
-Highlight, Slam, Editorial, Gradient; tests 48/48 on EffectCraft 0.25.1 and 0.26.0; style sheet made; quick 16x9 and 9x16
-preview clips shown to the owner (not committed, no demo reel). As built, differing from the design above: a Serif Font
-control for Editorial (C059 Bold) beside Font (Montserrat ExtraBold); a Spoken Colour control (the word on Highlight's
-marker); 9x16 defaults to 2 words per line (3 shrank too much at 62 % width); Editorial's unspoken words at 55 % (35 % vanished
-over a bright photo); a word is spoken until the next starts, at most 1 s, and a line's last word holds 0.8 s; Max Width counts
-the pill's padding. Emoji Pop waits for ECPATCH2.
-
-*Tests (`tests/run.py`):* per style, nothing before the first word or after the last; at the middle of chosen words, the line
-read back by tesseract and the spoken word's box (tesseract's word box) holding the style's colour; Slam shows exactly the
-expected word; no line longer than Words Per Line; the 9x16 line inside its safe area; `font_checks`; Duration. Previews:
-`styles.jpg` (the six styles at 16x9, one 9x16) and a short 16x9 and 9x16 clip for the owner. No demo reel (owner, 2026-12-11). Demo reels are not made for new templates until the owner asks for them.
