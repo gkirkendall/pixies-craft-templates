@@ -1193,6 +1193,29 @@ left alone as not a small fix). In the build, moving the slider still writes 0�
 it will work as designed. That is not a bug": the 0–100 slider is meant as a percent, and the pixels are our templates'
 choice. So the fix is SLIDER1 alone, next.
 
+## ECPATCH2: colour emoji in EffectCraft, offered upstream. DRAFT 2026-12-11 (owner: "yes" to writing it; not approved)
+
+**Why:** CAP1's Emoji Pop style needs colour emoji, and EffectCraft 0.25.1 draws them blank (step 0 probe, 2026-12-11: "pizza
+🍕 time" rendered with a gap). The cause, from the source (`crates/text/src/fonts.rs`, `fallback_for`): a character the
+chosen font lacks falls back to an installed face that covers it, on the Mac the emoji font, whose emoji are stored as
+pictures (sbix) or colour layers (COLR), not outlines; the renderer draws outlines only. After Effects draws colour fonts,
+and EffectCraft aims at its parity, so this is a gap in EffectCraft, not in our template (owner asked: "is that a design
+flaw that needs fixing, rather than a workaround?"). No issue is open for it (searched 2026-12-11).
+
+**Plan** (ECPATCH1's steps):
+1. **Confirm the cause** with a small test: which face the fallback picks for U+1F355, and that its glyph has no outline.
+2. **An issue first** (recommended), written with the probe picture, asking whether they want a PR and how (they may prefer
+   their own approach for the web build's size). The owner reads it before it is posted from the owner's account.
+3. **If they want it:** on the owner's fork (`~/projects`), draw colour glyphs from the OpenType tables: COLR v0/v1 (colour
+   layers; `skrifa`, already a dependency, has a colour painter) and sbix/CBDT (bitmap glyphs, scaled to the text size).
+   Tests: an emoji renders in colour at two sizes; plain text unchanged (pixel compare). `cargo xtask ci` green. Clean-room:
+   written from the OpenType specification only.
+4. **The owner reads the diff and the PR text**; the PR opens from the owner's account only after that. A local build for
+   the owner to try.
+
+**Until a release has it:** CAP1 ships its five other styles; Emoji Pop is added when an official EffectCraft release draws
+colour emoji and the studio's pin (see the 0.26.0 note above) moves to it. No picture-set workaround.
+
 ## GEOCODE: map stops from photo locations (GEOCODE.md). APPROVED 2026-10-22 ("GEOCODE.md approved"); built 2026-10-22
 
 `python3 tools/maps.py stops-from-photos --photos DIR --out my.stops.json [--merge-km 1]` reads each photo's GPS and camera time (EXIF;
@@ -1371,6 +1394,10 @@ channel row (bottom 20 %).
 *Checked first (step 0), each with a fix if it fails:* (1) `sourceRectAtTime` on a hidden text layer follows its Source
 Text expression (fix: measure with a 1 %-opacity layer); (2) EffectCraft draws colour emoji (fix: Twemoji PNGs, CC-BY 4.0,
 credited, as image layers); (3) the Expression Selector reads `textIndex` per word.
+*Step 0 results (2026-12-11):* (1) works: a hidden text layer measures its expression's text; (3) works: one word coloured by
+`textIndex`. (2) fails: colour emoji draw blank. Owner: fix it, not a workaround, so Emoji Pop waits for ECPATCH2 and CAP1
+ships Pill, Highlight, Slam, Editorial and Gradient first. Word times come from the VVT step in
+`vibevidturbo/PLAN_word_times.md` (draft); until then the tests use hand-written times.
 
 *Tests (`tests/run.py`):* per style, nothing before the first word or after the last; at the middle of chosen words, the line
 read back by tesseract and the spoken word's box (tesseract's word box) holding the style's colour; Slam shows exactly the
