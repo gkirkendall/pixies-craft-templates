@@ -16,3 +16,6 @@ _demo*.values.json
 
 # release files tools/release.py builds
 dist/
+
+# Videos waiting to be uploaded to YouTube, and their descriptions (HANDOVER.md); too big for git
+youtube_upload/

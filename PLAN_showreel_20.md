@@ -1,5 +1,5 @@
 ---
-version: 0.6.0
+version: 0.6.1
 status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
 ---
 
@@ -107,8 +107,9 @@ status: APPROVED 2026-12-11 ("Approve PLAN_showreel_20.md")
    is proposed: "20 Free Motion Templates for EffectCraft (Showreel) | Pixie's Craft Templates" and "(Showreel,
    Vertical)".
    **6 (2026-12-11):** the videos go to YouTube, not into the repo (owner: "no 720p reel", "They are going to youtube",
-   then yes to keeping them out of git): `craft-templates-footage/showreel/` holds `showreel.mp4` (1920x1080, 4:54,
-   77 MB) and `showreel_9x16.mp4` (1080x1920, 4:56, 56 MB) with posters, chapter lists and PROVENANCE.md. The repo gets
+   then yes to keeping them out of git): `youtube_upload/` (gitignored; owner: "They should be under pixies-craft-templates with the descriptions") holds `showreel.mp4` (1920x1080, 4:54,
+   77 MB) and `showreel_9x16.mp4` (1080x1920, 4:56, 56 MB) with posters, chapter lists, both YouTube descriptions and PROVENANCE.md; `HANDOVER.md` lists the upload. **The music must
+   change before the upload:** "Relaxing Flute Tune" was claimed by Content ID in October (see HANDOVER.md). The repo gets
    the specs, `showreel_chapters.txt`, `showreel_9x16_chapters.txt` and Tomo's transcript. Until the uploads, the page
    still plays October's 720p showreels; when the owner gives the two YouTube links, the page links to them instead
    (and the old videos leave `demo/`). `test_pages` 14 of 14 with the new reels.
@@ -126,6 +127,8 @@ Tomo's key (the daily stop is $3).
 - The YouTube uploads themselves.
 
 ## Changelog
+
+- 0.6.1 (2026-12-11): the upload files in youtube_upload/ (gitignored) with descriptions; HANDOVER.md; the music problem.
 
 - 0.6.0 (2026-12-11): steps 4-6 done: both showreels made by Tomo, checked, kept by the owner, kept out of git for YouTube.
 
