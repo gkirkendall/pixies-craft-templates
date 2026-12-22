@@ -17,6 +17,12 @@
       "date": "2026-12-11",
       "result": "pass",
       "checks": "16/16"
+    },
+    {
+      "version": "0.27.0",
+      "date": "2026-12-22",
+      "result": "pass",
+      "checks": "16/16"
     }
   ],
   "kind": "motion",
