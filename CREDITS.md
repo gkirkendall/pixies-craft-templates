@@ -33,6 +33,7 @@ this repository uses it under OFL-1.1.
 | `fonts/objective/` | 32 | Copyright 2017 Alexander Slobzheninov (www.behance.net/slobzheninov) | OFL-1.1 (`Objective_OTF/OFL.txt`, `Objective_Woff2/OFL.txt`) |
 | `fonts/open_sans/` | 38 | Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans) | OFL-1.1 (`OFL.txt`) |
 | `fonts/pacifico/` | 1 | Copyright 2018 The Pacifico Project Authors (https://github.com/googlefonts/Pacifico) | OFL-1.1 (`OFL.txt`) |
+| `fonts/playfair_display/` | 2 | Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"; from `google/fonts` `ofl/playfairdisplay` at `f4f3b47f` | OFL-1.1 (`OFL.txt`) |
 | `fonts/poppins/` | 18 | Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins) | OFL-1.1 (`OFL.txt`) |
 | `fonts/raleway/` | 20 | Copyright 2010 The Raleway Project Authors (impallari@gmail.com), with Reserved Font Name "Raleway"; from the Google Fonts download, 2026-10-23 | OFL-1.1 (`OFL.txt`) |
 | `fonts/pt_mono/` | 1 | Copyright (c) 2011, ParaType Ltd., with Reserved Font Names "PT Sans", "PT Serif", "PT Mono" and "ParaType" | OFL-1.1 (`OFL.txt`) |
